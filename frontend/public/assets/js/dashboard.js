@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="admin-profile-card">' +
           '<div class="table-user">' +
             '<span class="mini-avatar">SA</span>' +
-            '<div><strong>Super Admin</strong><div class="subtle-handle">info@syncecard.lk</div></div>' +
+            '<div><strong>Super Admin</strong><div class="subtle-handle">info@syncecard.com</div></div>' +
           "</div>" +
           '<span class="admin-online"><i></i> All systems online</span>' +
           '<button class="admin-logout-btn" type="button" id="logoutButton"><span aria-hidden="true">↪</span> Sign out</button>' +

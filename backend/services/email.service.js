@@ -1,7 +1,7 @@
 const nodemailer = require("nodemailer");
 
 let transporter;
-const DEFAULT_MAIL_FROM = "Sync E-Card <info@syncecard.lk>";
+const DEFAULT_MAIL_FROM = "Sync E-Card <info@syncecard.com>";
 
 function getTransporter() {
   if (transporter) return transporter;

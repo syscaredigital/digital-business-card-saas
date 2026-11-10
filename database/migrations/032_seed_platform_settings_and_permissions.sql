@@ -7,7 +7,7 @@ ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO settings (key, value, category, description, updated_at) VALUES
   ('site_name', 'Sync E-Card', 'general', 'Application name displayed in the admin interface', NOW()),
-  ('site_email', 'info@syncecard.lk', 'general', 'Support email address', NOW()),
+  ('site_email', 'info@syncecard.com', 'general', 'Support email address', NOW()),
   ('default_currency', 'USD', 'billing', 'Default display and billing currency', NOW()),
   ('default_timezone', 'Asia/Colombo', 'general', 'Default timezone for new accounts', NOW()),
   ('maintenance_mode', 'false', 'access', 'Temporarily restrict public platform access', NOW()),

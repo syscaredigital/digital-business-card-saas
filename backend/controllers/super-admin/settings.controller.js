@@ -4,7 +4,7 @@ const { normalizeCurrency } = require("../../config/currencies");
 const { positiveIntegerParam } = require('../../validators/id.validator');
 const platformSettingDefinitions = {
   site_name: { category:"general",description:"Application name displayed in the admin interface",defaultValue:"Sync E-Card",type:"text",maxLength:100 },
-  site_email: { category:"general",description:"Support email address",defaultValue:"info@syncecard.lk",type:"email",maxLength:255 },
+  site_email: { category:"general",description:"Support email address",defaultValue:"info@syncecard.com",type:"email",maxLength:255 },
   default_currency: { category:"billing",description:"Base display and billing currency",defaultValue:"LKR",type:"currency",maxLength:10 },
   bank_name: { category:"billing",description:"Bank receiving manual subscription payments",defaultValue:"",type:"text",maxLength:150 },
   bank_account_name: { category:"billing",description:"Account holder receiving manual subscription payments",defaultValue:"",type:"text",maxLength:150 },
