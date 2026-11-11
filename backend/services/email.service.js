@@ -1,7 +1,8 @@
 const nodemailer = require("nodemailer");
 
 let transporter;
-const DEFAULT_MAIL_FROM = "Sync E-Card <info@syncecard.com>";
+const PLATFORM_MAILBOX = "info@syncecard.com";
+const DEFAULT_MAIL_FROM = `Sync E-Card <${PLATFORM_MAILBOX}>`;
 
 function getTransporter() {
   if (transporter) return transporter;
@@ -39,12 +40,20 @@ function appointmentDate(value) {
 }
 
 function mailFrom() {
-  return process.env.MAIL_FROM || DEFAULT_MAIL_FROM;
+  // Keep every platform notification on the verified Sync E-Card mailbox.
+  // Reply-To is set separately for messages that originate from a visitor.
+  return DEFAULT_MAIL_FROM;
 }
 
 function ensureMailConfigured() {
   if (!process.env.MAIL_HOST) {
     throw new Error("Email delivery is not configured");
+  }
+  if (String(process.env.MAIL_USER || "").trim().toLowerCase() !== PLATFORM_MAILBOX) {
+    throw new Error(`MAIL_USER must be ${PLATFORM_MAILBOX}`);
+  }
+  if (!process.env.MAIL_PASS) {
+    throw new Error("Email delivery password is not configured");
   }
 }
 
