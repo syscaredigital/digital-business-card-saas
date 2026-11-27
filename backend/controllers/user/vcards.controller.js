@@ -5,6 +5,29 @@ const { normalizeCustomSlug, publicVcardUrl } = require("../../helpers/vcard-url
 const { loadVcardEntitlements } = require('../../services/vcard-entitlements.service');
 const { normalizeSections, normalizeVcardImage, normalizeHiddenSections } = require('../../validators/vcard.validator');
 
+function restrictQrLogo(sections, allowedKeys) {
+  if (!sections['qrcode-customize']) return sections;
+  try {
+    const qr = JSON.parse(sections['qrcode-customize']);
+    if (qr && typeof qr === 'object' && !allowedKeys.has('qrcode-logo')) delete qr.logo;
+    sections['qrcode-customize'] = JSON.stringify(qr);
+  } catch (_) { /* QR renderer safely falls back to defaults for legacy values. */ }
+  return sections;
+}
+
+function enforceItemLimits(sections, itemLimits) {
+  for (const [key, limit] of Object.entries(itemLimits || {})) {
+    const count = String(sections[key] || '').split(/\r?\n/).filter((line) => line.trim()).length;
+    if (count > limit) {
+      const label = key.replace(/-/g, ' ');
+      const error = new Error(`Your plan allows up to ${limit} ${label}. Remove ${count - limit} item(s) or upgrade your plan.`);
+      error.statusCode = 403;
+      throw error;
+    }
+  }
+  return sections;
+}
+
 exports.duplicateVcard = async (req, res, next) => {
   const sourceId = Number(req.params.id);
   if (!Number.isSafeInteger(sourceId) || sourceId < 1) return res.status(400).json({ message: 'Invalid VCard ID' });
@@ -102,7 +125,7 @@ exports.createVcard = async (req, res, next) => {
     const templateId = Number(req.body.templateId || entitlements.templates[0]?.id);
     if (!entitlements.templates.some((template) => Number(template.id) === templateId)) return res.status(403).json({ message: "This VCard template is not included in your plan" });
     const allowedKeys = new Set(entitlements.features.map((feature) => feature.key));
-    const sections = normalizeSections(req.body.sections, allowedKeys);
+    const sections = enforceItemLimits(restrictQrLogo(normalizeSections(req.body.sections, allowedKeys), allowedKeys), entitlements.itemLimits);
     const hiddenSections = normalizeHiddenSections(req.body.hiddenSections, allowedKeys);
     const profileImageUrl=normalizeVcardImage(req.body.profileImageUrl);
     const coverImageUrl=normalizeVcardImage(req.body.coverImageUrl);
@@ -138,7 +161,7 @@ exports.updateVcard = async (req, res, next) => {
     const templateId = Number(req.body.templateId);
     if (!entitlements.templates.some((template) => Number(template.id) === templateId)) return res.status(403).json({ message: "This VCard template is not included in your plan" });
     const allowedKeys = new Set(entitlements.features.map((feature) => feature.key));
-    const sections = normalizeSections(req.body.sections, allowedKeys);
+    const sections = enforceItemLimits(restrictQrLogo(normalizeSections(req.body.sections, allowedKeys), allowedKeys), entitlements.itemLimits);
     const existing=await pool.query(`SELECT title,qualifications,description,website_url,phone,email,address,settings
       FROM vcards WHERE id=$1 AND user_id=$2`,[req.params.id,req.user.id]);
     if(!existing.rowCount)return res.status(404).json({message:"Card not found"});

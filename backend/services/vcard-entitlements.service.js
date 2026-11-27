@@ -21,6 +21,7 @@ async function loadVcardEntitlements(db, userId) {
     planName: plan.name || "Free",
     vcardLimit: number(plan.vcard_limit) || 1,
     features: VCARD_FEATURES.filter((feature) => normalized.vcardFeatures.includes(feature.key)),
+    itemLimits: normalized.itemLimits,
     templates,
   };
 }

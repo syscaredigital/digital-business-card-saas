@@ -127,10 +127,16 @@
               <section class="billing-plan-section">
                 <div class="billing-plan-section-heading"><span>03</span><div><h3>Customer benefits</h3><p>Describe the value customers will see on the pricing page.</p></div></div>
                 <div class="form-field"><label for="planAdminFeatures">Plan benefits</label><textarea id="planAdminFeatures" name="features" rows="4" placeholder="Advanced analytics, Custom branding, Priority support"></textarea><small>Separate customer-facing benefits with commas.</small></div>
+                <label class="plan-entitlement-option"><input id="planAdminIsPublic" name="isPublic" type="checkbox" checked><span><strong>Show this plan to customers</strong><small>Turn this off for an active private plan that only Super Admin can assign.</small></span></label>
+              </section>
+
+              <section class="billing-plan-section">
+                <div class="billing-plan-section-heading"><span>04</span><div><h3>Section item limits</h3><p>Leave blank for unlimited items. A value of 0 disables adding items in that section.</p></div></div>
+                <div class="billing-limit-grid" id="planItemLimitOptions"></div>
               </section>
 
               <section class="billing-plan-section billing-entitlement-section">
-                <div class="billing-plan-section-heading"><span>04</span><div><h3>VCard entitlements</h3><p>Choose precisely what customers can access.</p></div></div>
+                <div class="billing-plan-section-heading"><span>05</span><div><h3>VCard entitlements</h3><p>Choose precisely what customers can access.</p></div></div>
                 <div class="billing-entitlement-columns">
                   <fieldset class="form-field plan-entitlement-fieldset">
                     <legend>Editor features<span class="required-mark">*</span></legend><p>Select the VCard sections enabled in the editor and API.</p>

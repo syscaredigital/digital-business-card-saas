@@ -299,7 +299,7 @@
 
   function renderVcardSections(root, entitlements, values, hidden) {
     if (!root) return;
-    window.SyncVcardSections.mount(root, { features: entitlements.features || [], values: values || {}, hiddenSections: hidden, planName: entitlements.planName });
+    window.SyncVcardSections.mount(root, { features: entitlements.features || [], values: values || {}, hiddenSections: hidden, planName: entitlements.planName, itemLimits: entitlements.itemLimits || {} });
   }
   function collectVcardSections(form) {
     var root = form.querySelector('.section-editor');

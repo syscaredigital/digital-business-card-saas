@@ -36,7 +36,7 @@ exports.plans = async (req, res, next) => {
     const exchange = await getRate(currency);
     const [plansResult, subscriptionsResult, paymentsResult] = await Promise.all([
       pool.query(`SELECT p.id,p.name,p.price,p.billing_interval,p.vcard_limit,p.nfc_limit,p.analytics_limit,p.storage_limit_mb,p.features
-        FROM plans p WHERE p.status='active' ORDER BY p.price,p.name`),
+        FROM plans p WHERE p.status='active' AND COALESCE(p.features->>'isPublic','true')='true' ORDER BY p.price,p.name`),
       pool.query(`SELECT s.id,s.plan_id,s.status,s.start_date,s.end_date,s.auto_renew,s.created_at,
         p.name AS plan_name,p.price,p.billing_interval,p.vcard_limit,p.nfc_limit,p.analytics_limit,p.storage_limit_mb,
         pay.status AS payment_status,pay.gateway_reference,pay.amount AS paid_amount,pay.currency AS paid_currency,pay.pricing_snapshot
@@ -163,7 +163,7 @@ exports.previewCoupon = async (req, res, next) => {
     const userResult = await pool.query("SELECT preferred_currency,billing_country FROM users WHERE id=$1", [req.user.id]);
     const currency = normalizeCurrency(userResult.rows[0]?.preferred_currency, BASE_CURRENCY);
     const exchange = await getRate(currency);
-    const planResult = await pool.query(`SELECT p.id,p.name,p.price,p.billing_interval FROM plans p WHERE p.id=$1 AND p.status='active'`, [planId]);
+    const planResult = await pool.query(`SELECT p.id,p.name,p.price,p.billing_interval FROM plans p WHERE p.id=$1 AND p.status='active' AND COALESCE(p.features->>'isPublic','true')='true'`, [planId]);
     if (!planResult.rowCount) return res.status(404).json({ message: "Plan not found" });
     const plan = planResult.rows[0];
     const calculation = await calculateUserCoupon(pool, {
@@ -193,7 +193,7 @@ exports.availableCoupons = async (req, res, next) => {
   try {
     const [userResult, planResult, couponResult] = await Promise.all([
       pool.query("SELECT preferred_currency,billing_country FROM users WHERE id=$1", [req.user.id]),
-      pool.query("SELECT id,name,price,billing_interval FROM plans WHERE id=$1 AND status='active'", [planId]),
+      pool.query("SELECT id,name,price,billing_interval FROM plans WHERE id=$1 AND status='active' AND COALESCE(features->>'isPublic','true')='true'", [planId]),
       pool.query(`SELECT code FROM coupon_codes
         WHERE is_public=TRUE AND status='active'
           AND (applicable_plan_id IS NULL OR applicable_plan_id=$1)
@@ -244,7 +244,7 @@ exports.submitManualPayment = async (req, res, next) => {
     client = await pool.connect();
     await client.query("BEGIN");
     const userResult = await client.query("SELECT preferred_currency,billing_country FROM users WHERE id=$1 FOR UPDATE",[req.user.id]);
-    const planResult = await client.query("SELECT id,name,price,billing_interval FROM plans WHERE id=$1 AND status='active' FOR SHARE",[planId]);
+    const planResult = await client.query("SELECT id,name,price,billing_interval FROM plans WHERE id=$1 AND status='active' AND COALESCE(features->>'isPublic','true')='true' FOR SHARE",[planId]);
     const activeResult = await client.query(`SELECT s.id,s.plan_id,COALESCE(p.price,0) price FROM subscriptions s LEFT JOIN plans p ON p.id=s.plan_id
       WHERE s.user_id=$1 AND ${currentSubscription()} ORDER BY s.created_at DESC LIMIT 1 FOR UPDATE OF s`,[req.user.id]);
     const settingsResult = await client.query("SELECT key,value FROM settings WHERE key=ANY($1::text[])",[["default_currency","bank_name","bank_account_name","bank_account_number","bank_branch"]]);

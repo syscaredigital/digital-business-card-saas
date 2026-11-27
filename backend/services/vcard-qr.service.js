@@ -5,11 +5,14 @@ function qrOptions(value) {
   if (typeof input === 'string') { try { input = JSON.parse(input); } catch (_) { input = {}; } }
   input = input && typeof input === 'object' ? input : {};
   const color = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
+  const logo = typeof input.logo === 'string' && input.logo.length <= 400000 &&
+    /^data:image\/(?:png|jpe?g|webp);base64,[a-z0-9+/=\s]+$/i.test(input.logo) ? input.logo.replace(/\s/g, '') : null;
   return {
     size: [256, 384, 512, 768, 1024].includes(Number(input.size)) ? Number(input.size) : 512,
     foreground: color(input.foreground, '#111827'),
     background: color(input.background, '#ffffff'),
     style: ['square', 'rounded', 'dots'].includes(input.style) ? input.style : 'square',
+    logo,
   };
 }
 
@@ -26,7 +29,13 @@ function renderQr(destination, value) {
       ? `<circle cx="${px + .5}" cy="${py + .5}" r=".48"/>`
       : `<rect x="${px}" y="${py}" width="1" height="1"${!finder && options.style === 'rounded' ? ' rx=".25"' : ''}/>`);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${options.size}" height="${options.size}" viewBox="0 0 ${extent} ${extent}"><rect width="${extent}" height="${extent}" fill="${options.background}"/><g fill="${options.foreground}">${shapes.join('')}</g></svg>`;
+  // A small background plate preserves contrast and scan reliability around the logo.
+  const logoSize = 7;
+  const logoX = (extent - logoSize) / 2;
+  const logo = options.logo
+    ? `<rect x="${logoX - .75}" y="${logoX - .75}" width="${logoSize + 1.5}" height="${logoSize + 1.5}" rx="1" fill="${options.background}"/><image href="${options.logo}" x="${logoX}" y="${logoX}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${options.size}" height="${options.size}" viewBox="0 0 ${extent} ${extent}"><rect width="${extent}" height="${extent}" fill="${options.background}"/><g fill="${options.foreground}">${shapes.join('')}</g>${logo}</svg>`;
 }
 
 async function renderQrPng(destination, value) {

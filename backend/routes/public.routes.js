@@ -105,11 +105,11 @@ router.get("/plans", async (req, res, next) => {
     const exchange = await getRate(currency);
     const result = await pool.query(`SELECT p.id,p.name,p.price,p.billing_interval,p.vcard_limit,p.nfc_limit,p.analytics_limit,p.storage_limit_mb,p.features,p.updated_at
       FROM plans p WHERE p.status='active' ORDER BY p.price,p.name`);
-    for (const plan of result.rows) {
+    for (const plan of result.rows.filter((item) => normalizePlanFeatures(item.features).isPublic)) {
       try { plan.pricing = await quotePackage(pool, plan, country, currency); }
       catch (error) { if (error.status !== 409) throw error; plan.pricingMessage = error.message; }
     }
-    res.json({ data: result.rows.map((plan) => ({
+    res.json({ data: result.rows.filter((item) => normalizePlanFeatures(item.features).isPublic).map((plan) => ({
       id: plan.id, name: plan.name, price: plan.pricing?.amount ?? null, available: Boolean(plan.pricing), pricingMessage: plan.pricingMessage, pricing: plan.pricing, basePrice: Number(plan.price), baseCurrency: BASE_CURRENCY, currency, billingInterval: plan.billing_interval,
       vcardLimit: Number(plan.vcard_limit), nfcLimit: Number(plan.nfc_limit), analyticsLimit: Number(plan.analytics_limit),
       storageLimitMb: Number(plan.storage_limit_mb),
@@ -207,7 +207,11 @@ router.get("/vcards/:id/qrcode", async (req, res, next) => {
     const destination = `${publicVcardUrl(req, result.rows[0].slug)}?source=qr`;
     const card = result.rows[0];
     const customized = !card.settings?.hiddenSections?.includes('qrcode-customize') && await hasVcardFeature(pool, card.user_id, 'qrcode-customize');
-    const options = customized ? card.settings?.sections?.['qrcode-customize'] : {};
+    let options = customized ? card.settings?.sections?.['qrcode-customize'] : {};
+    // Do not expose a previously saved logo after a plan downgrade.
+    if (!(await hasVcardFeature(pool, card.user_id, 'qrcode-logo'))) {
+      try { options = { ...JSON.parse(options || '{}'), logo: null }; } catch (_) { options = {}; }
+    }
     const png = req.query.format === 'png';
     const image = png ? await renderQrPng(destination, options) : renderQr(destination, options);
     res.set({

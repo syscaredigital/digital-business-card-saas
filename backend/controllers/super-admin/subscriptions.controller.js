@@ -119,6 +119,8 @@ function normalizePlanPayload(body) {
     benefits: Array.isArray(body.benefits) ? body.benefits : legacyBenefits,
     vcardFeatures: body.vcardFeatures,
     templateIds: body.templateIds,
+    itemLimits: body.itemLimits,
+    isPublic: body.isPublic !== false,
   });
   const suppliedPrices = body.prices && typeof body.prices === "object" && !Array.isArray(body.prices) ? body.prices : {};
   const rawPrices = { ...suppliedPrices, LKR: suppliedPrices.LKR === undefined ? body.price : suppliedPrices.LKR };
@@ -145,6 +147,8 @@ function normalizePlanPayload(body) {
       benefits: structured.benefits.map((feature) => String(feature).trim()).filter(Boolean).slice(0, 100),
       vcardFeatures: structured.vcardFeatures,
       templateIds: structured.templateIds,
+      itemLimits: structured.itemLimits,
+      isPublic: structured.isPublic,
     },
     status: String(body.status || "active").toLowerCase(),
   };

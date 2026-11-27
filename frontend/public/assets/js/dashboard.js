@@ -343,6 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var planAdminFeedback = document.getElementById("planAdminFeedback");
   var planAdminModalTitle = document.getElementById("planAdminModalTitle");
   var planVcardFeatureOptions = document.getElementById("planVcardFeatureOptions");
+  var planItemLimitOptions = document.getElementById("planItemLimitOptions");
   var planVcardTemplateOptions = document.getElementById("planVcardTemplateOptions");
   var planCurrencyPrices = document.getElementById("planCurrencyPrices");
   var addPlanCurrencyPriceButton = document.getElementById("addPlanCurrencyPrice");
@@ -2877,6 +2878,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (planVcardTemplateOptions) planVcardTemplateOptions.innerHTML = templates.map(function (template) {
       return '<label class="plan-entitlement-option"><input type="checkbox" name="templateIds" value="' + template.id + '"><span><strong>' + escapeDashboardHtml(template.name) + '</strong><small>' + escapeDashboardHtml(template.description || "Available VCard design") + '</small></span></label>';
     }).join("");
+    var limitable = { 'social-links': 'Social links', blogs: 'Blogs', services: 'Services', products: 'Products', galleries: 'Galleries', testimonials: 'Testimonials' };
+    if (planItemLimitOptions) planItemLimitOptions.innerHTML = Object.keys(limitable).map(function (key) {
+      return '<label class="billing-limit-card"><span class="billing-limit-icon">#</span><strong>' + limitable[key] + '</strong><small>Items per VCard</small><input name="itemLimit-' + key + '" type="number" min="0" max="1000" step="1" placeholder="Unlimited"></label>';
+    }).join("");
   }
 
   function renderPlanAdmin(plans) {
@@ -2988,8 +2993,11 @@ document.addEventListener("DOMContentLoaded", function () {
       planAdminForm.elements.status.value = plan.status;
     }
     var structuredFeatures = plan && plan.features && !Array.isArray(plan.features) ? plan.features : {};
+    if (planAdminForm.elements.isPublic) planAdminForm.elements.isPublic.checked = !plan || structuredFeatures.isPublic !== false;
     var selectedVcardFeatures = structuredFeatures.vcardFeatures || (plan ? ["basic-details"] : []);
     var selectedTemplateIds = structuredFeatures.templateIds || [];
+    var itemLimits = structuredFeatures.itemLimits || {};
+    Object.keys(itemLimits).forEach(function (key) { var input = planAdminForm.elements['itemLimit-' + key]; if (input) input.value = itemLimits[key]; });
     Array.from(planAdminForm.querySelectorAll('input[name="vcardFeatures"]')).forEach(function (input) { input.checked = selectedVcardFeatures.indexOf(input.value) !== -1; });
     Array.from(planAdminForm.querySelectorAll('input[name="templateIds"]')).forEach(function (input) { input.checked = selectedTemplateIds.map(String).indexOf(input.value) !== -1; });
     if (planAdminModalTitle) planAdminModalTitle.textContent = plan ? "Edit Plan" : "New Plan";
@@ -3058,6 +3066,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var planId = String(formData.get("planId") || "");
       var vcardFeatures = formData.getAll("vcardFeatures");
       var templateIds = formData.getAll("templateIds").map(Number);
+      var itemLimits = {};
+      ['social-links', 'blogs', 'services', 'products', 'galleries', 'testimonials'].forEach(function (key) { var value = formData.get('itemLimit-' + key); if (value !== null && value !== '') itemLimits[key] = Number(value); });
       var prices = collectPlanPrices();
       var currencyRows = Array.from(planCurrencyPrices ? planCurrencyPrices.querySelectorAll("[data-plan-price-currency]") : []).map(function (select) { return select.value; });
       if (!currencyRows.length || new Set(currencyRows).size !== currencyRows.length) {
@@ -3075,7 +3085,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var response = await window.SyncSession.fetch((window.SyncVCardApiOrigin + "/api/super-admin/plans") + (planId ? "/" + encodeURIComponent(planId) : ""), {
           method: planId ? "PATCH" : "POST",
           headers: { "X-Requested-With": "SyncECard", "Content-Type": "application/json" },
-          body: JSON.stringify({ name: formData.get("name").trim(), prices: prices, billingInterval: formData.get("billingInterval"), vcardLimit: Number(formData.get("vcardLimit")), nfcLimit: Number(formData.get("nfcLimit")), analyticsLimit: Number(formData.get("analyticsLimit")), storageLimitMb: Number(formData.get("storageLimitMb")), benefits: formData.get("features").split(",").map(function (feature) { return feature.trim(); }).filter(Boolean), vcardFeatures: vcardFeatures, templateIds: templateIds, status: formData.get("status") })
+          body: JSON.stringify({ name: formData.get("name").trim(), prices: prices, billingInterval: formData.get("billingInterval"), vcardLimit: Number(formData.get("vcardLimit")), nfcLimit: Number(formData.get("nfcLimit")), analyticsLimit: Number(formData.get("analyticsLimit")), storageLimitMb: Number(formData.get("storageLimitMb")), benefits: formData.get("features").split(",").map(function (feature) { return feature.trim(); }).filter(Boolean), vcardFeatures: vcardFeatures, templateIds: templateIds, itemLimits: itemLimits, isPublic: formData.get("isPublic") === "on", status: formData.get("status") })
         });
         var data = await response.json().catch(function () { return {}; });
         if (!response.ok) throw new Error(data.message || "Unable to save plan");

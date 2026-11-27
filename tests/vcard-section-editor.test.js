@@ -37,7 +37,7 @@ test('create and edit cards through section forms, retaining hidden drafts and s
     await page.locator('[data-vcard-tab-target=newVcardPanel]').first().click();
     const builder=page.locator('#createVcardFeatureEditor');
     await builder.getByRole('tab').first().waitFor();
-    assert.equal(await builder.getByRole('tab').count(),VCARD_FEATURES.length-1);
+    assert.equal(await builder.getByRole('tab').count(),VCARD_FEATURES.filter(feature=>!['basic-details','qrcode-logo'].includes(feature.key)).length);
     assert.equal(await builder.locator('textarea[data-create-vcard-section]').count(),0);
     await page.fill('#vcardName','Avery Consulting');
     await page.fill('#occupation','Consultant');
