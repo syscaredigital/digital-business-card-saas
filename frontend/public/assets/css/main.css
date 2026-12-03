@@ -3765,3 +3765,10 @@ p {
 @media(max-width:1199px){.nav-actions{flex-wrap:wrap}.website-currency-switcher select{max-width:190px}}
 @media(max-width:767px){.newsletter-signup{grid-template-columns:1fr;gap:26px;padding:28px 22px;width:calc(100% - 32px);margin:32px auto 48px}.website-currency-switcher select{font-size:16px;max-width:210px}}
 @media(max-width:420px){.newsletter-signup .newsletter-input-row{flex-direction:column}.newsletter-signup .btn{width:100%}.website-currency-switcher{gap:7px;padding:9px 10px}.website-currency-switcher select{max-width:190px}}
+
+/* Live website Google reviews */
+#testimonials[hidden]{display:none!important}
+#testimonials .google-reviews-attribution{font:400 14px/1.5 Arial,sans-serif;letter-spacing:normal;white-space:nowrap;color:#fff}
+#testimonials .story-avatar{object-fit:cover}
+#testimonials blockquote{white-space:pre-line;overflow-wrap:anywhere}
+#testimonials .story-person a,#testimonials article>a,#testimonials .stories-footer a{color:inherit;text-decoration:underline}

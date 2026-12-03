@@ -58,6 +58,9 @@ const publicRateLimit = require('./middlewares/rate-limit.middleware')({ limit: 
 app.use('/api/public', (req, res, next) => req.method === 'POST' ? publicRateLimit(req, res, next) : next());
 app.post("/api/auth/register", requirePlatformAvailable);
 app.use("/api/auth", require("./routes/auth.routes"));
+app.get('/api/public/website-reviews', requirePlatformAvailable,
+  require('./middlewares/rate-limit.middleware')({ limit: 20, scope: 'website-reviews' }),
+  require('./controllers/website-reviews.controller'));
 app.use("/api/public", requirePlatformAvailable, require("./routes/public.routes"));
 app.use('/api/public/newsletter', requirePlatformAvailable, require('./routes/newsletter.routes').publicRouter);
 app.use('/api/super-admin/newsletter', require('./routes/newsletter.routes').adminRouter);
