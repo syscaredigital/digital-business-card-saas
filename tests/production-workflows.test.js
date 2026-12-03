@@ -249,12 +249,12 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
         }
       } finally { await browser.close(); }
     });
-    if (process.argv.includes('--browser')) await t.test('all 10 Classic templates publish real custom card data on desktop and mobile', async () => {
+    if (process.argv.includes('--browser')) await t.test('all Classic templates publish real custom card data on desktop and mobile', async () => {
       const { chromium } = require('../backend/node_modules/playwright');
       const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
       try {
         const templates = (await db.query('SELECT id,preview_url FROM vcard_templates WHERE is_public=TRUE ORDER BY id')).rows;
-        assert.equal(templates.length, 10);
+        assert.equal(templates.length, 11);
         const problems = [];
         const context = await browser.newContext();
         await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -366,7 +366,7 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
       assert.deepEqual(owner.settings.hiddenSections, ['services','appointments']);
       assert.equal(owner.settings.sections.services, sections.services);
       const customQr = await fetch(origin + `/api/public/vcards/${card.id}/qrcode`);
-      assert.match(customQr.headers.get('x-vcard-url'), /\/vcard\/test-one-card\?source=qr$/);
+      assert.equal(customQr.headers.get('x-vcard-url'), `${origin}/test-one-card?source=qr`);
       const customSvg = await customQr.text();
       assert.match(customSvg,/width="768"/);assert.match(customSvg,/fill="#243b80"/);assert.match(customSvg,/<circle/);
       let published = (await request(`/api/public/vcards/${card.id}`)).body.vcard;
