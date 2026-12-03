@@ -44,3 +44,34 @@ jobs:
       - run: npm run check:browser
       - run: sh -n deploy/backup.sh deploy/restore-check.sh
       - run: docker build --tag syncecard:verification .
+      - name: Export verified image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save syncecard:verification | gzip -1 > "$RUNNER_TEMP/syncecard.tar.gz"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: verified-image
+          path: ${{ runner.temp }}/syncecard.tar.gz
+          retention-days: 1
+
+  publish:
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+      - name: Publish the verified image
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image=ghcr.io/syscaredigital/digital-business-card-saas
+          docker load -i syncecard.tar.gz
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag syncecard:verification "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_SHA"
