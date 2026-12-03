@@ -366,7 +366,7 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
       assert.deepEqual(owner.settings.hiddenSections, ['services','appointments']);
       assert.equal(owner.settings.sections.services, sections.services);
       const customQr = await fetch(origin + `/api/public/vcards/${card.id}/qrcode`);
-      assert.match(customQr.headers.get('x-vcard-url'), /\/vcard\/test-one-card\?source=qr$/);
+      assert.equal(customQr.headers.get('x-vcard-url'), `${origin}/test-one-card?source=qr`);
       const customSvg = await customQr.text();
       assert.match(customSvg,/width="768"/);assert.match(customSvg,/fill="#243b80"/);assert.match(customSvg,/<circle/);
       let published = (await request(`/api/public/vcards/${card.id}`)).body.vcard;
