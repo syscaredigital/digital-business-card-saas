@@ -249,12 +249,12 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
         }
       } finally { await browser.close(); }
     });
-    if (process.argv.includes('--browser')) await t.test('all 10 Classic templates publish real custom card data on desktop and mobile', async () => {
+    if (process.argv.includes('--browser')) await t.test('all Classic templates publish real custom card data on desktop and mobile', async () => {
       const { chromium } = require('../backend/node_modules/playwright');
       const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
       try {
         const templates = (await db.query('SELECT id,preview_url FROM vcard_templates WHERE is_public=TRUE ORDER BY id')).rows;
-        assert.equal(templates.length, 10);
+        assert.equal(templates.length, 11);
         const problems = [];
         const context = await browser.newContext();
         await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
