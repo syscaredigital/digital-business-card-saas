@@ -8,6 +8,8 @@
     "test": "tests"
   },
   "scripts": {
+    "seo:generate": "node scripts/generate-website-seo.js",
+    "check:seo": "node tests/website-seo.test.js",
     "check:deployment": "node tests/deployment-check.js",
     "test": "node tests/run-tests.js",
     "check:browser": "node tests/browser-check.js",

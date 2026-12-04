@@ -1,0 +1,45 @@
+{
+  "origin": "https://syncecard.com",
+  "pages": {
+    "home": {
+      "focusKeyword": "digital business cards",
+      "title": "Digital Business Cards & QR Contact Sharing | Sync E-Card",
+      "description": "Create a digital business card with Sync E-Card. Share your contact details using a QR code, link or NFC card, and manage connections from one dashboard."
+    },
+    "about": {
+      "focusKeyword": "digital business cards for teams",
+      "title": "Digital Business Cards for Teams | About Sync E-Card",
+      "description": "Discover how Sync E-Card helps teams manage digital business cards, share contacts, control permissions and track engagement from a central workspace."
+    },
+    "pricing": {
+      "focusKeyword": "digital business card pricing",
+      "title": "Digital Business Card Pricing & Plans | Sync E-Card",
+      "description": "Compare Sync E-Card digital business card plans. Explore features, card allowances and pricing to find a plan for your professional profile or business."
+    },
+    "templates": {
+      "focusKeyword": "digital business card templates",
+      "title": "Digital Business Card Templates | Sync E-Card",
+      "description": "Browse digital business card templates for professionals and businesses. Preview Sync E-Card designs and choose a layout that suits your brand and industry."
+    },
+    "nfc-cards": {
+      "focusKeyword": "NFC business cards",
+      "title": "NFC Business Cards for Tap-to-Share Networking | Sync E-Card",
+      "description": "Explore Sync E-Card NFC business cards. Share your digital profile with a tap on a compatible phone and update your contact details without reprinting."
+    },
+    "contact": {
+      "focusKeyword": "contact Sync E-Card",
+      "title": "Contact Sync E-Card | Digital Business Card Support",
+      "description": "Contact Sync E-Card for help with digital business cards, team plans, NFC cards or billing. Get in touch with our team in Sri Lanka and Australia."
+    },
+    "privacy-policy": {
+      "focusKeyword": "Sync E-Card privacy policy",
+      "title": "Privacy Policy | Sync E-Card",
+      "description": "Read the Sync E-Card privacy policy to understand how personal information is collected, used and protected when you use our digital business card platform."
+    },
+    "terms-and-conditions": {
+      "focusKeyword": "Sync E-Card terms and conditions",
+      "title": "Terms & Conditions | Sync E-Card",
+      "description": "Read the terms and conditions for Sync E-Card accounts, digital business cards, subscriptions and NFC orders, including your responsibilities when using our service."
+    }
+  }
+}

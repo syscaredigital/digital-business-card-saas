@@ -26,7 +26,8 @@ app.use('/api', require('./helpers/browser-session').protect);
 // process. This keeps public links and QR scans on one reachable origin.
 const frontendRoot = path.resolve(__dirname, "..", "frontend");
 app.use("/public", express.static(path.join(frontendRoot, "public"), { index: false, fallthrough: true, setHeaders: frontendHeaders }));
-app.get("/", (req, res) => res.redirect("/pages/website/home.html"));
+app.use(require('./routes/website-seo.routes'));
+app.get("/", (req, res) => res.redirect(301, "/pages/website/home.html"));
 app.use('/pages', (req,res,next) => {
   let pathname;
   try { pathname = decodeURIComponent(req.path); } catch (_) { return res.sendStatus(400); }
