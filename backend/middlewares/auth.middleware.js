@@ -48,6 +48,9 @@ module.exports = async function authenticate(req, res, next) {
     if (!user || user.status !== "active") {
       return res.status(401).json({ message: "Account is unavailable" });
     }
+    if (require('../services/mfa.service').required(user.role) && payload.mfa !== true) {
+      return res.status(401).json({ message: 'Please sign in again and complete two-step verification.' });
+    }
     if (user.company_id) {
       const company = await pool.query("SELECT id FROM companies WHERE id=$1 AND status='active'", [user.company_id]);
       if (!company.rowCount) return res.status(403).json({ message: 'Your company account is unavailable. Contact your administrator.' });

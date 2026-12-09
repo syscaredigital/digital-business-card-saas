@@ -128,6 +128,27 @@
 
           </form>
 
+          <form id="mfaForm" hidden>
+            <p id="mfaHelp"></p>
+            <div id="mfaSetup" hidden>
+              <img id="mfaQr" width="220" height="220" alt="Scan to add Sync E-Card to your authenticator app" />
+              <p>Or enter this setup key in your app:</p>
+              <code id="mfaSecret"></code>
+            </div>
+            <div class="login-v2-field">
+              <label for="mfaCode">Authenticator or recovery code</label>
+              <input id="mfaCode" class="form-control" autocomplete="one-time-code" maxlength="64" spellcheck="false" required aria-describedby="mfaHelp mfaStatus" />
+            </div>
+            <p id="mfaStatus" role="alert"></p>
+            <button type="submit" class="auth-submit login-v2-submit">Verify and sign in</button>
+            <p><a href="login.html">Start again</a></p>
+          </form>
+          <section id="mfaRecovery" hidden aria-labelledby="mfaRecoveryTitle">
+            <h3 id="mfaRecoveryTitle">Save your recovery codes</h3>
+            <p>Keep these codes somewhere safe, separate from your phone. Each code works once with your password if you lose access to your authenticator. They are only shown now.</p>
+            <pre id="mfaRecoveryCodes"></pre>
+            <button type="button" id="mfaContinue" class="auth-submit login-v2-submit">I saved my codes — continue</button>
+          </section>
           <p class="login-v2-mobile-signup">No account yet? <a href="register.html">Create one free</a></p>
         </div>
 

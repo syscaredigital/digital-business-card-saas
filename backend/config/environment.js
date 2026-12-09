@@ -4,6 +4,7 @@ function validateEnvironment(env = process.env) {
   const errors = [];
   if (!env.JWT_SECRET || env.JWT_SECRET.length < 32 || /^(devsecret|changeme|replace|your[-_])/i.test(env.JWT_SECRET)) errors.push('JWT_SECRET must be a unique random secret of at least 32 characters');
   if (env.NODE_ENV === 'production') {
+    if (!/^[a-f0-9]{64}$/i.test(env.MFA_ENCRYPTION_KEY || '')) errors.push('MFA_ENCRYPTION_KEY must be a persistent random 32-byte key encoded as 64 hex characters');
     for (const key of ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'PUBLIC_APP_URL', 'MAIL_HOST', 'MAIL_FROM']) if (!env[key]) errors.push(`${key} is required in production`);
     try {
       const url = new URL(env.PUBLIC_APP_URL);

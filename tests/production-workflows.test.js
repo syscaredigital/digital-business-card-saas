@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -34,7 +35,7 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
     process.env.PUBLIC_APP_URL = origin;
     async function request(route, method = 'GET', body, token) {
       const response = await fetch(origin + route, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
-      return { status: response.status, body: await response.json() };
+      return mfaFixture.complete(origin, { status: response.status, body: await response.json() }, body);
     }
     async function upload(route, fields, token, fieldName = 'slip') {
       const body = new FormData();
@@ -233,6 +234,7 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
           await page.fill('#loginEmail', account.email);
           await page.fill('#passwordInput', account.password);
           await page.click('#loginForm button[type="submit"]');
+          await mfaFixture.browser(page);
           await page.waitForURL(`**/pages/${account.role}/dashboard.html`, { timeout: 15000 });
           await page.waitForLoadState('networkidle');
           assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('user')).email), account.email);

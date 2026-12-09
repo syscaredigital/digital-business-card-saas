@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -49,7 +50,7 @@ test('regional checkout, coupons, price changes, shipping and admin approval', a
       : Promise.resolve({ ok: true, json: async () => ({ date: '2026-10-23', rates: { AUD: 0.005, USD: 0.003 } }) });
     const request = async (route, method = 'GET', body, token) => {
       const response = await fetch(origin + '/api' + route, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
-      return { status: response.status, body: await response.json() };
+      return mfaFixture.complete(origin, { status: response.status, body: await response.json() }, body);
     };
     const upload = async (route, fields, token) => {
       const form = new FormData();
@@ -157,7 +158,7 @@ test('regional checkout, coupons, price changes, shipping and admin approval', a
       assert.equal(await page.locator('#registerBillingCountry').inputValue(), 'AU');
       await page.goto(origin + '/pages/auth/login.html');
       await page.fill('#loginEmail', 'regional@example.test'); await page.fill('#passwordInput', 'Strong password 123!');
-      await Promise.all([page.waitForURL('**/user/dashboard.html'), page.locator('#loginForm button[type=submit]').click()]);
+      await Promise.all([page.waitForURL('**/user/dashboard.html'), page.locator('#loginForm button[type=submit]').click().then(() => mfaFixture.browser(page))]);
       await page.goto(origin + '/pages/user/payments.html');
       await page.locator('#packageBillingCountry option[value="AU"]').waitFor({ state: 'attached' });
       await page.locator('#packageBillingCountry').selectOption('AU');
@@ -166,7 +167,7 @@ test('regional checkout, coupons, price changes, shipping and admin approval', a
       await context.clearCookies();
       await page.goto(origin + '/pages/auth/login.html');
       await page.fill('#loginEmail', 'regional-admin@example.test'); await page.fill('#passwordInput', 'Strong password 123!');
-      await Promise.all([page.waitForURL('**/super-admin/dashboard.html'), page.locator('#loginForm button[type=submit]').click()]);
+      await Promise.all([page.waitForURL('**/super-admin/dashboard.html'), page.locator('#loginForm button[type=submit]').click().then(() => mfaFixture.browser(page))]);
       await page.goto(origin + '/pages/super-admin/subscriptions.html');
       await page.locator('[data-subscriptions-tab-target="plansPanel"]').click();
       await page.locator('[data-live-plan-action="edit"][data-plan-id="' + planId + '"]').click();

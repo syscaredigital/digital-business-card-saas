@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -35,6 +36,7 @@ test('password recovery lifecycle against isolated PostgreSQL tables', async t =
     await isolated.query(fs.readFileSync(path.join(__dirname, '../database/migrations/033_create_auth_sessions_table.sql'), 'utf8'));
     await isolated.query(fs.readFileSync(path.join(__dirname, '../database/migrations/063_add_password_recovery.sql'), 'utf8'));
     await isolated.query(fs.readFileSync(path.join(__dirname, '../database/migrations/065_create_rate_limit_buckets.sql'), 'utf8'));
+    await isolated.query(fs.readFileSync(path.join(__dirname, '../database/migrations/088_add_mfa.sql'), 'utf8'));
     await isolated.query("INSERT INTO users(id,role_id,name,email,password,status) VALUES(1,1,'Test User','recovery@example.test',$1,'active')", [await bcrypt.hash('Original password 123!', 4)]);
     pool.query = isolated.query.bind(isolated);
     pool.connect = isolated.connect.bind(isolated);
@@ -55,7 +57,7 @@ test('password recovery lifecycle against isolated PostgreSQL tables', async t =
     const origin = `http://127.0.0.1:${server.address().port}`;
     const post = async (route, body) => {
       const response = await fetch(origin + '/api/auth/' + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      return { status: response.status, body: await response.json() };
+      return mfaFixture.complete(origin, { status: response.status, body: await response.json() }, body);
     };
     const protectedStatus = async token => {
       const response = await fetch(origin + '/protected', { headers: { Authorization: `Bearer ${token}` } });
@@ -142,7 +144,7 @@ test('password recovery lifecycle against isolated PostgreSQL tables', async t =
           await page.locator('#loginForm button[type="submit"]').click();
         }
         await page.goto(origin + '/pages/auth/login.html');
-        await Promise.all([page.waitForURL('**/user/dashboard.html'), signIn('Replacement password 123!')]);
+        await Promise.all([page.waitForURL('**/user/dashboard.html'), signIn('Replacement password 123!').then(() => mfaFixture.browser(page))]);
         assert.ok((await context.cookies()).some(cookie => cookie.name === 'sync_session'));
         assert.equal((await post('forgot-password', { email: 'recovery@example.test' })).status, 200);
         const link = emails.at(-1).resetUrl;
@@ -164,7 +166,7 @@ test('password recovery lifecycle against isolated PostgreSQL tables', async t =
         const invalidLogin = page.waitForResponse(response => response.url().endsWith('/api/auth/login'));
         await signIn('Replacement password 123!');
         assert.equal((await invalidLogin).status(), 401);
-        await Promise.all([page.waitForURL('**/user/dashboard.html'), signIn('Browser replacement password 456!')]);
+        await Promise.all([page.waitForURL('**/user/dashboard.html'), signIn('Browser replacement password 456!').then(() => mfaFixture.browser(page))]);
         assert.equal(await page.evaluate(async () => (await fetch('/protected')).status), 200);
         assert.equal(await page.evaluate(() => localStorage.getItem('sessionActive')), 'true');
         assert.equal(resetRequests, 1);

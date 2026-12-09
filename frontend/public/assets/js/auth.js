@@ -58,6 +58,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function finishLogin(data) {
+    if (data.authenticated) localStorage.setItem("sessionActive", "true");
+    if (data.user) {
+      localStorage.setItem("user", JSON.stringify(data.user));
+      if (data.user.preferredCurrency) localStorage.setItem("preferredCurrency", data.user.preferredCurrency);
+    }
+
+    const role = (data.user && data.user.role) || "user";
+    let dest = "../user/dashboard.html";
+    const r = String(role).toLowerCase();
+    if (r === "super_admin" || r === "super-admin" || r === "superadmin" || r === "super" || r === "admin") dest = "../super-admin/dashboard.html";
+
+    if (r === "company_admin") dest = "../company-admin/dashboard.html";
+    window.location.href = dest;
+  }
+  let challengeToken = '';
+  const mfaForm = document.getElementById('mfaForm');
+  function showMfa(data) {
+    challengeToken = data.challengeToken;
+    loginForm.hidden = true;
+    mfaForm.hidden = false;
+    document.getElementById('loginHeading').textContent = data.setup ? 'Set up two-step verification' : 'Verify your sign-in';
+    document.getElementById('mfaSetup').hidden = !data.setup;
+    document.getElementById('mfaHelp').textContent = data.setup
+      ? 'Scan this QR code with your authenticator app, then enter its six-digit code. This setup expires in five minutes.'
+      : 'Enter the six-digit code from your authenticator app, or one of your recovery codes.';
+    if (data.setup) {
+      document.getElementById('mfaQr').src = data.setup.qrCode;
+      document.getElementById('mfaSecret').textContent = data.setup.secret;
+    }
+    document.getElementById('mfaCode').focus();
+  }
+  if (mfaForm) mfaForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = mfaForm.querySelector('[type="submit"]');
+    const status = document.getElementById('mfaStatus');
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await window.SyncSession.fetch(window.SyncVCardApiOrigin + '/api/auth/mfa/verify', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challengeToken, code: document.getElementById('mfaCode').value.trim() })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Verification failed.');
+      challengeToken = '';
+      document.getElementById('mfaSecret').textContent = '';
+      document.getElementById('mfaQr').removeAttribute('src');
+      mfaForm.hidden = true;
+      if (data.recoveryCodes) {
+        document.getElementById('mfaRecovery').hidden = false;
+        document.getElementById('mfaRecoveryCodes').textContent = data.recoveryCodes.join('\n');
+        document.getElementById('mfaContinue').onclick = () => finishLogin(data);
+      } else finishLogin(data);
+    } catch (error) { status.textContent = error.message || 'Unable to contact the server.'; }
+    finally { button.disabled = false; }
+  });
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     if (new URLSearchParams(window.location.search).get("reset") === "success") {
@@ -83,6 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const button = loginForm.querySelector('[type="submit"]');
+      button.disabled = true;
       try {
         const apiBase = window.SyncVCardApiOrigin;
         const res = await window.SyncSession.fetch(`${apiBase}/api/auth/login`, {
@@ -98,23 +157,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const data = await res.json();
-        if (data.authenticated) localStorage.setItem("sessionActive", "true");
-        if (data.user) {
-          localStorage.setItem("user", JSON.stringify(data.user));
-          if (data.user.preferredCurrency) localStorage.setItem("preferredCurrency", data.user.preferredCurrency);
+        if (data.mfaRequired) {
+          showMfa(data);
+          password.value = '';
+          return;
         }
-
-        const role = (data.user && data.user.role) || "user";
-        let dest = "../user/dashboard.html";
-        const r = String(role).toLowerCase();
-        if (r === "super_admin" || r === "super-admin" || r === "superadmin" || r === "super" || r === "admin") dest = "../super-admin/dashboard.html";
-
-        if (r === "company_admin") dest = "../company-admin/dashboard.html";
-        window.location.href = dest;
+        finishLogin(data);
       } catch (err) {
         console.error(err);
         alert("Unable to contact the server. Please try again.");
-      }
+      } finally { button.disabled = false; }
     });
   }
 
@@ -324,6 +376,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (res.ok) {
           const data = await res.json();
+          if (data.requiresMfa && !data.requiresReview) {
+            localStorage.removeItem('sessionActive');
+            alert(data.message);
+            window.location.href = 'login.html';
+            return;
+          }
           if (data.requiresReview) {
             localStorage.removeItem("sessionActive");
             alert(data.message || "Your account is waiting for administrator approval.");

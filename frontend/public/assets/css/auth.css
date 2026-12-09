@@ -9376,6 +9376,13 @@ input {
   border-radius: 10px;
   line-height: 1.6;
 }
+
+#mfaSetup { margin: 20px 0; }
+#mfaQr { display: block; max-width: 100%; height: auto; margin: 0 auto 16px; border-radius: 10px; }
+#mfaSecret { display: block; overflow-wrap: anywhere; user-select: all; }
+#mfaCode { margin-top: 8px; padding: 14px; }
+#mfaStatus { color: #ff9ca4; }
+#mfaRecoveryCodes { padding: 16px; color: #e6ecf5; background: #141a26; border-radius: 10px; user-select: all; }
 @media (max-width: 640px) {
   .login-v2 .login-v2-story,
   .register-v2 .register-v2-story { display: none; }

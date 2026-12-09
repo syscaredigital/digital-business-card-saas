@@ -6,6 +6,7 @@ const { signingSecret } = require('../config/environment');
 const { normalizeCurrency } = require("../config/currencies");
 const { getRate } = require("../services/exchange-rate.service");
 const browserSession = require('../helpers/browser-session');
+const mfa = require('../services/mfa.service');
 
 function splitName(name) {
   const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
@@ -33,9 +34,9 @@ function toSafeUser(row) {
   };
 }
 
-function createToken(user) {
+function createToken(user, mfaVerified = false) {
   return jwt.sign(
-    { id: user.id, email: user.email, role: user.role || "user", version: user.authVersion || 0, jti: crypto.randomUUID() },
+    { id: user.id, email: user.email, role: user.role || "user", version: user.authVersion || 0, jti: crypto.randomUUID(), mfa: mfaVerified },
     signingSecret(),
     { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
   );
@@ -159,7 +160,8 @@ exports.register = async (req, res, next) => {
       company_name: companyName ? String(companyName).trim() : null,
       role: "user",
     });
-    const token = requiresReview ? null : createToken(user);
+    const requiresMfa = mfa.required(user.role);
+    const token = requiresReview || requiresMfa ? null : createToken(user);
     if (token) await recordSession(token, user.id, req, client);
     await client.query("COMMIT");
     res.status(201).json({
@@ -167,10 +169,11 @@ exports.register = async (req, res, next) => {
       subscription: { name: freePlan.rows[0].name, status: "active" },
       referral,
       requiresReview,
+      requiresMfa,
       ...browserSession.issue(req, res, token),
       message: requiresReview
         ? "Your account was created and is waiting for administrator approval."
-        : "Your account was created successfully.",
+        : "Your account was created successfully. Sign in to set up two-step verification.",
     });
   } catch (err) {
     await client.query("ROLLBACK").catch(() => {});
@@ -209,6 +212,11 @@ exports.login = async (req, res, next) => {
       return res.status(403).json({ message: "Account is not active" });
     }
 
+    if (mfa.required(userRow.role)) {
+      res.set('Cache-Control', 'no-store');
+      return res.json(await mfa.begin(userRow));
+    }
+
     await pool.query("UPDATE users SET last_login = NOW(), updated_at = NOW() WHERE id = $1", [
       userRow.id,
     ]);
@@ -220,6 +228,30 @@ exports.login = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+exports.verifyMfa = async (req, res, next) => {
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query('BEGIN');
+    const result = await mfa.verify(client, req.body?.challengeToken, req.body?.code);
+    if (result.invalid) {
+      await client.query('COMMIT');
+      return res.status(401).json({ message: 'Incorrect or already used code. Try a new code or a recovery code.' });
+    }
+    const user = toSafeUser(result.user);
+    const token = createToken(user, true);
+    await recordSession(token, user.id, req, client);
+    await client.query('UPDATE users SET last_login=NOW(),updated_at=NOW() WHERE id=$1', [user.id]);
+    await client.query('COMMIT');
+    res.set('Cache-Control', 'no-store');
+    res.json({ user, recoveryCodes: result.recoveryCodes, ...browserSession.issue(req, res, token) });
+  } catch (error) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    if (error.status) return res.status(error.status).json({ message: error.message });
+    next(error);
+  } finally { if (client) client.release(); }
 };
 
 exports.logout = async (req, res, next) => {

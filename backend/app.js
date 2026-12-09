@@ -48,6 +48,8 @@ app.get('/ready', async (req, res) => {
     await pool.query('SELECT status FROM email_outbox LIMIT 0');
     await pool.query('SELECT auth_version FROM users LIMIT 0');
     await pool.query('SELECT token_hash FROM password_reset_tokens LIMIT 0');
+    await pool.query('SELECT enabled_at FROM user_mfa LIMIT 0');
+    await pool.query('SELECT token_hash FROM mfa_challenges LIMIT 0');
     await pool.query('SELECT amount_lkr FROM revenue_lkr_entries LIMIT 0');
     await pool.query('SELECT slug FROM vcard_url_history LIMIT 0');
     await pool.query('SELECT status FROM newsletter_deliveries LIMIT 0');

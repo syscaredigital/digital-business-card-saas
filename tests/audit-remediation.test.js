@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -50,7 +51,7 @@ test('audit regressions against an isolated PostgreSQL schema', async t => {
     const origin = `http://127.0.0.1:${server.address().port}`;
     async function request(route,{method='GET',body,token,headers={}}={}) {
       const res = await fetch(origin+route,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...headers},body:body?JSON.stringify(body):undefined});
-      return {status:res.status,body:await res.json(),headers:res.headers};
+      return mfaFixture.complete(origin, {status:res.status,body:await res.json(),headers:res.headers}, body, headers);
     }
     const registration = await request('/api/auth/register',{method:'POST',body:{firstName:'Audit',lastName:'User',email:'audit@example.test',password:'Original password 123!'}});
     assert.equal(registration.status,201);
@@ -115,7 +116,7 @@ test('audit regressions against an isolated PostgreSQL schema', async t => {
         await page.goto(origin+'/pages/auth/login.html');
         await page.locator('#loginEmail').fill(user.email);
         await page.locator('#loginForm input[type="password"]').fill('Original password 123!');
-        await Promise.all([page.waitForURL('**/user/dashboard.html'),page.locator('#loginForm button[type="submit"]').click()]);
+        await Promise.all([page.waitForURL('**/user/dashboard.html'),page.locator('#loginForm button[type="submit"]').click().then(() => mfaFixture.browser(page))]);
         await page.waitForLoadState('networkidle');
         assert.equal(await page.evaluate(()=>localStorage.getItem('token')),null);
         assert.equal(await page.evaluate(()=>localStorage.getItem('sessionActive')),'true');

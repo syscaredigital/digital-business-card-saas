@@ -7,7 +7,8 @@ test('missing and weak signing secrets are rejected', () => {
 });
 test('production requires an HTTPS origin and database/mail configuration', () => {
   assert.throws(() => validateEnvironment({ NODE_ENV: 'production', JWT_SECRET: 'a'.repeat(48) }));
-  const env = { NODE_ENV: 'production', JWT_SECRET: 'a'.repeat(48), DB_HOST: 'db', DB_NAME: 'cards', DB_USER: 'cards', DB_PASSWORD: 'password', MAIL_HOST: 'smtp.provider.com', MAIL_FROM: 'info@syncecard.com', PUBLIC_APP_URL: 'https://syncecard.lk' };
+  const env = { NODE_ENV: 'production', JWT_SECRET: 'a'.repeat(48), MFA_ENCRYPTION_KEY: 'b'.repeat(64), DB_HOST: 'db', DB_NAME: 'cards', DB_USER: 'cards', DB_PASSWORD: 'password', MAIL_HOST: 'smtp.provider.com', MAIL_FROM: 'info@syncecard.com', PUBLIC_APP_URL: 'https://syncecard.lk' };
+  for (const MFA_ENCRYPTION_KEY of ['', 'short', 'z'.repeat(64)]) assert.throws(() => validateEnvironment({ ...env, MFA_ENCRYPTION_KEY }), /MFA_ENCRYPTION_KEY/);
   assert.doesNotThrow(() => validateEnvironment(env));
   for (const PUBLIC_APP_URL of ['http://syncecard.lk', 'https://syncecard.lk/path', 'https://localhost']) assert.throws(() => validateEnvironment({ ...env, PUBLIC_APP_URL }));
 });

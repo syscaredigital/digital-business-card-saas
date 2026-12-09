@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('crypto');
 const {Pool}=require('../backend/node_modules/pg');
 const pool=require('../backend/config/database.config');
@@ -12,7 +13,7 @@ test('production release: editable URLs, companies and consented newsletter',asy
     pool.query=db.query.bind(db);pool.connect=db.connect.bind(db);
     server=require('../backend/app').listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
     const origin=`http://127.0.0.1:${server.address().port}`;process.env.PUBLIC_APP_URL=origin;
-    async function request(route,method='GET',body,token){const response=await fetch(origin+'/api'+route,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});return{status:response.status,body:await response.json().catch(()=>({}))};}
+    async function request(route,method='GET',body,token){const response=await fetch(origin+'/api'+route,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});return mfaFixture.complete(origin,{status:response.status,body:await response.json().catch(()=>({}))},body);}
     const password='Strong release password 123!';
     async function register(email){const r=await request('/auth/register','POST',{firstName:'Release',lastName:'User',email,password});assert.equal(r.status,201,JSON.stringify(r.body));return r.body;}
     async function login(email){const r=await request('/auth/login','POST',{email,password});assert.equal(r.status,200,JSON.stringify(r.body));return r.body;}
@@ -85,7 +86,7 @@ test('production release: editable URLs, companies and consented newsletter',asy
       const context=await browser.newContext({viewport:{width:390,height:900}});await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
       const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto(origin+'/pages/auth/login.html');await page.fill('#loginEmail','owner-one@example.test');await page.fill('#passwordInput',password);
-      await Promise.all([page.waitForURL('**/company-admin/dashboard.html'),page.locator('#loginForm button[type=submit]').click()]);
+      await Promise.all([page.waitForURL('**/company-admin/dashboard.html'),page.locator('#loginForm button[type=submit]').click().then(() => mfaFixture.browser(page))]);
       await page.getByRole('heading',{name:'First Company workspace'}).waitFor();
       await page.goto(origin+'/pages/user/edit-vcard.html?id='+card.id);await page.locator('#editCardSlug').filter({visible:true}).waitFor();
       await page.waitForFunction(()=>document.getElementById('editCardSlug').value==='original-name');
@@ -95,7 +96,7 @@ test('production release: editable URLs, companies and consented newsletter',asy
       assert.equal((await fetch(origin+'/vcard/original-name',{redirect:'manual'})).headers.get('location'),'/browser-renamed');
       await page.locator('#editCardSlug').screenshot({path:'test-results/editable-vcard-url.png'});
       await context.clearCookies();await page.goto(origin+'/pages/auth/login.html');await page.fill('#loginEmail','release-root@example.test');await page.fill('#passwordInput',password);
-      await Promise.all([page.waitForURL('**/super-admin/dashboard.html'),page.locator('#loginForm button[type=submit]').click()]);
+      await Promise.all([page.waitForURL('**/super-admin/dashboard.html'),page.locator('#loginForm button[type=submit]').click().then(() => mfaFixture.browser(page))]);
       await page.goto(origin+'/pages/super-admin/newsletter.html');await page.getByRole('heading',{name:'Subscribers',exact:true}).waitFor();
       assert.equal(await page.getByText('reader@example.test',{exact:true}).count(),1);
       await page.screenshot({path:'test-results/newsletter-admin-mobile.png',fullPage:true});

@@ -1,3 +1,4 @@
+const mfaFixture = require('./mfa-helper');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -28,7 +29,7 @@ test('card owners receive and manage leads without administrator intervention', 
       const response = await fetch(origin + '/api' + path, { method,
         headers: { 'Content-Type':'application/json', ...(token ? { Authorization:'Bearer ' + token } : {}) },
         body: body ? JSON.stringify(body) : undefined });
-      return { status: response.status, body: await response.json() };
+      return mfaFixture.complete(origin, { status: response.status, body: await response.json() }, body);
     }
     const password = 'Owner workflow password 123!';
     const register = async email => (await request('/auth/register','POST',{ firstName:'Card',lastName:'Owner',email,password })).body;
@@ -155,7 +156,7 @@ test('card owners receive and manage leads without administrator intervention', 
       page.on('response',response=>{if(response.url().startsWith(origin) && response.status()>=400)errors.push(response.status()+' '+response.url());});
       await page.goto(origin+'/pages/auth/login.html');
       await page.fill('#loginEmail',owner.user.email);await page.fill('#passwordInput',password);
-      await Promise.all([page.waitForURL('**/user/dashboard.html'),page.locator('#loginForm button[type=submit]').click()]);
+      await Promise.all([page.waitForURL('**/user/dashboard.html'),page.locator('#loginForm button[type=submit]').click().then(() => mfaFixture.browser(page))]);
       await page.goto(origin+'/pages/user/enquiries.html?contact='+enquiryId);
       await page.locator('#enquiryDialogTitle').filter({hasText:'Enquiry Visitor'}).waitFor();
       await page.screenshot({path:'test-results/owner-enquiry-mobile.png'});
