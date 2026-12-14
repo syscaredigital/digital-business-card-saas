@@ -223,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Corporate Classic", "Teal and lime corporate profile", "final-12-corporate-classic.html"],
     ["Events Classic", "Purple and pink event planner profile", "final-13-events-classic.html"],
     ["Trainer Classic", "Black and sage corporate trainer profile", "final-14-trainer-classic.html"],
+    ["Teachers & Tutors", "Dark navy education profile with courses, products and appointments", "final-22-teachers-tutors.html"],
     ["Real Estate Classic", "Light property and real estate profile", "final-15-property-classic.html"],
     ["Boutique Classic", "Pink fashion and lifestyle profile", "final-16-boutique-classic.html"],
     ["Creative Classic", "Charcoal and yellow creative portfolio", "final-17-creative-classic.html"],
