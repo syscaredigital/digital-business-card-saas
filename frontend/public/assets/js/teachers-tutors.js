@@ -1,6 +1,19 @@
 (function () {
   'use strict';
-  function photo(id) { return '../../public/assets/images/creative-classic/' + id + '.jpg'; }
+  var trainerPhotos = {
+    'photo-1556761175-b413da4baf72': true,
+    'photo-1544716278-ca5e3f4abd8c': true,
+    'photo-1524178232363-1fb2b075b655': true,
+    'photo-1456324504439-367cee3b3c32': true,
+    'photo-1567427017947-545c5f8d16ad': true,
+    'photo-1517048676732-d65bc937f952': true,
+    'photo-1544531586-fde5298cdd40': true,
+    'photo-1500648767791-00dcc994a43e': true
+  };
+  function photo(id) {
+    var folder = trainerPhotos[id] ? 'trainer-classic' : 'creative-classic';
+    return '../../public/assets/images/' + folder + '/' + id + '.jpg';
+  }
   var c = window.SyncVCardTemplateConfig;
   if (!c) return;
   c.theme = 'teachers-tutors';
