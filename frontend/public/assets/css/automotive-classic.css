@@ -39,3 +39,6 @@ body{background:#111;font-family:Poppins,Arial,sans-serif}
 :is(a,button,input,textarea,select):focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:360px){.final-section{padding-inline:18px}.final-identity{padding-inline:18px}.final-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.final-form{grid-template-columns:1fr}.final-name-block h1{font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Preserve accessible touch targets in the compact automotive layout. */
+.final-vcard.classic-layout[data-theme="automotive-classic"] .final-socials a{width:44px;height:44px}
