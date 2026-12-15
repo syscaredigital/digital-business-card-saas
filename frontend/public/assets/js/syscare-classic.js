@@ -25,6 +25,8 @@
   config.demo.title = 'Alex Morgan';
   config.demo.companyName = 'SysCare';
   config.demo.sections.blogs = 'Building a connected business | Practical ideas for better customer experiences | https://example.com/insights\nA smarter first impression | Make every introduction count | https://example.com/news';
+  // The shared renderer calls decorate for every template; keep this hook explicit.
+  config.decorate = function () {};
   config.afterRender = function (root) {
     // Give credentials and professional details the full card width instead of
     // squeezing them into the column reserved beside the portrait.
