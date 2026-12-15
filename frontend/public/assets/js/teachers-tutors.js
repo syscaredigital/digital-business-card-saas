@@ -1,6 +1,19 @@
 (function () {
   'use strict';
-  function photo(id) { return '../../public/assets/images/creative-classic/' + id + '.jpg'; }
+  var trainerPhotos = {
+    'photo-1556761175-b413da4baf72': true,
+    'photo-1544716278-ca5e3f4abd8c': true,
+    'photo-1524178232363-1fb2b075b655': true,
+    'photo-1456324504439-367cee3b3c32': true,
+    'photo-1567427017947-545c5f8d16ad': true,
+    'photo-1517048676732-d65bc937f952': true,
+    'photo-1544531586-fde5298cdd40': true,
+    'photo-1500648767791-00dcc994a43e': true
+  };
+  function photo(id) {
+    var folder = trainerPhotos[id] ? 'trainer-classic' : 'creative-classic';
+    return '../../public/assets/images/' + folder + '/' + id + '.jpg';
+  }
   var c = window.SyncVCardTemplateConfig;
   if (!c) return;
   c.theme = 'teachers-tutors';
@@ -19,10 +32,16 @@
       blogs:'Core Banking System Upgrade | '+photo('photo-1544716278-ca5e3f4abd8c')+'\nMonthly Board Meeting | '+photo('photo-1524178232363-1fb2b075b655')+'\nInsurance Solutions Presentation | '+photo('photo-1567427017947-545c5f8d16ad')
     })
   });
+  c.decorate = function (root, card, isDemo) {
+    // Normalize any legacy/demo avatar URLs supplied by cached or saved VCard data.
+    root.querySelectorAll('img[src*="photo-1500648767791-00dcc994a43e.jpg"]').forEach(function (image) {
+      image.src = photo('photo-1500648767791-00dcc994a43e');
+    });
+  };
   c.afterRender = function (root, card, isDemo) {
-    var footer=root.querySelector('.final-footer');
+    var footer=root.querySelector('.final-footer'), sections=Array.from(root.querySelectorAll(':scope > .final-section'));
     ['Contact','Our Services','Gallery','Products','Make an Appointment','Testimonials','Business Hours','QR Code','Enquiries'].forEach(function(title){
-      var section=Array.from(root.querySelectorAll(':scope > .final-section')).find(function(node){var heading=node.querySelector('h2');return heading&&heading.textContent===title;});
+      var section=sections.find(function(node){var heading=node.querySelector('h2');return heading&&heading.textContent===title;});
       if(section){section.dataset.classicSection=title.toLowerCase().replace(/ /g,'-');root.insertBefore(section,footer);}
     });
     var blogs=root.querySelector('[data-feature-key="blogs"]');
