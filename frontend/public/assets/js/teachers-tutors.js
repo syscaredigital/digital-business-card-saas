@@ -33,6 +33,10 @@
     })
   });
   c.decorate = function (root, card, isDemo) {
+    // Normalize any legacy/demo avatar URLs supplied by cached or saved VCard data.
+    root.querySelectorAll('img[src*="photo-1500648767791-00dcc994a43e.jpg"]').forEach(function (image) {
+      image.src = photo('photo-1500648767791-00dcc994a43e');
+    });
     var footer=root.querySelector('.final-footer'), sections=Array.from(root.querySelectorAll(':scope > .final-section'));
     ['Contact','Our Services','Gallery','Products','Make an Appointment','Testimonials','Business Hours','QR Code','Enquiries'].forEach(function (title) {
       var section=sections.find(function (node) { return node.querySelector('h2').textContent===title; });
