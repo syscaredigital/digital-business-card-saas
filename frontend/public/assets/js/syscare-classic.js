@@ -27,7 +27,43 @@
   config.demo.sections.blogs = 'Building a connected business | Practical ideas for better customer experiences | https://example.com/insights\nA smarter first impression | Make every introduction count | https://example.com/news';
   // The shared renderer calls decorate for every template; keep this hook explicit.
   config.decorate = function () {};
-  config.afterRender = function (root) {
+  config.afterRender = function (root, card, isDemo) {
+    // The base renderer does not include these sections in every legacy demo
+    // payload. Keep the SysCare demo's five carousel areas present without
+    // fabricating content for live cards.
+    if (isDemo) {
+      var demoSections = config.demo.sections || {};
+      function addDemoSection(selector, className, title, content, renderItem) {
+        if (root.querySelector(selector) || !content) return;
+        var section = document.createElement('section');
+        section.className = 'final-section syscare-demo-section';
+        section.innerHTML = '<h2 class="final-section-title">' + title + '</h2>';
+        var track = document.createElement('div');
+        track.className = className;
+        content.split(/\\r?\\n/).map(function (line) { return line.trim(); }).filter(Boolean).forEach(function (line) {
+          track.appendChild(renderItem(line));
+        });
+        section.appendChild(track);
+        var footer = root.querySelector('.final-footer');
+        root.insertBefore(section, footer || null);
+      }
+      addDemoSection('.final-gallery', 'final-gallery', 'Gallery', demoSections.galleries, function (line) {
+        var figure = document.createElement('figure');
+        figure.textContent = line.split('|')[0].trim();
+        return figure;
+      });
+      addDemoSection('.final-testimonials', 'final-testimonials', 'Testimonials', demoSections.testimonials, function (line) {
+        var values = line.split('|').map(function (value) { return value.trim(); });
+        var quote = document.createElement('blockquote');
+        quote.className = 'final-quote';
+        var message = document.createElement('p');
+        message.textContent = values[0] || '';
+        var footer = document.createElement('footer');
+        footer.textContent = [values[1], values[2]].filter(Boolean).join(' · ');
+        quote.append(message, footer);
+        return quote;
+      });
+    }
     // Give credentials and professional details the full card width instead of
     // squeezing them into the column reserved beside the portrait.
     var nameBlock = root.querySelector('.final-name-block');
