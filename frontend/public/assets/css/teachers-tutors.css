@@ -1,2 +1,99 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-html,body{background:#eef1f3}.teachers-tutors{--vc-bg:#061622;--vc-panel:#0d2233;--vc-panel-2:#102a3f;--vc-text:#f7fafc;--vc-muted:#b9c4cd;--vc-accent:#d8c57d;width:min(100%,390px);margin:0 auto;border-radius:0;background:#061622;font-family:Inter,Arial,sans-serif;box-shadow:none;color:#fff}.teachers-tutors .final-cover{height:178px;background:linear-gradient(135deg,#082436,#0e5970)}.teachers-tutors .final-cover-art{opacity:.28}.teachers-tutors .final-identity{min-height:186px;padding:18px 18px 12px 103px}.teachers-tutors .final-avatar{left:18px;top:-31px;width:78px;height:91px;border:2px solid #d8c57d;border-radius:9px;box-shadow:none}.teachers-tutors .final-name-block h1{font-size:15px;letter-spacing:.02em}.teachers-tutors .final-role{font-size:11px;color:#d8c57d}.teachers-tutors .final-company{font-size:9px;color:#d8c57d}.teachers-tutors .final-description{margin:10px 0 0;font-size:10px;line-height:1.45}.teachers-tutors .final-socials{position:static;display:flex;margin:13px 0 0;gap:8px}.teachers-tutors .final-socials a{width:23px;height:23px;background:#f4f6f7;color:#071522}.teachers-tutors .final-section{padding:14px 12px}.teachers-tutors .final-section-title{justify-content:center;margin-bottom:13px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.teachers-tutors .final-section-title:after,.teachers-tutors .final-section-title:before{display:none}.teachers-tutors .trainer-heading-label{padding:0;background:none;min-width:0}.teachers-tutors .trainer-top{display:block;padding:0 12px}.teachers-tutors .trainer-top .final-section{padding:12px 0}.teachers-tutors .trainer-top [data-classic-section=our-services] h2{display:block;color:#fff;text-align:center;font-size:12px}.teachers-tutors .trainer-top [data-classic-section=our-services] .final-card-grid{grid-template-columns:repeat(4,1fr);border:0;padding:0;gap:5px}.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item{padding:9px 2px;background:#0d2233;border-radius:7px;text-align:center}.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-copy strong{font-size:9px}.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-copy p{display:none}.teachers-tutors .trainer-top [data-classic-section=contact] .final-contact-grid{grid-template-columns:repeat(2,1fr);gap:5px}.teachers-tutors .final-contact-item{min-height:42px;padding:6px;background:#12334e;border:0;border-radius:7px}.teachers-tutors .final-contact-icon{width:22px;height:22px;flex-basis:22px;color:#fff;font-size:16px}.teachers-tutors .final-contact-copy small{font-size:8px;color:#fff}.teachers-tutors .final-contact-copy strong{font-size:8px}.teachers-tutors .final-gallery{grid-template-columns:repeat(2,1fr);gap:7px}.teachers-tutors .final-gallery figure,.teachers-tutors .final-gallery img{height:72px;min-height:72px;border:0;border-radius:7px}.teachers-tutors .final-card-grid{gap:7px}.teachers-tutors .final-item{background:#122638;border-radius:7px}.teachers-tutors .final-item-media{min-height:75px}.teachers-tutors .final-item-media img{height:75px}.teachers-tutors .final-item-copy{padding:7px}.teachers-tutors .final-item-copy strong{font-size:9px}.teachers-tutors .final-item-copy p{font-size:8px}.teachers-tutors .final-quote{padding:12px;background:#102a3f}.teachers-tutors .final-form{gap:8px}.teachers-tutors .final-form input,.teachers-tutors .final-form select,.teachers-tutors .final-form textarea{min-height:42px;border:1px solid #173b58;border-radius:6px;background:#0d2233;color:#fff;font-size:10px}.teachers-tutors .final-submit{min-height:40px;border-radius:18px;background:#f5f6f7;color:#1b3344;font-size:11px}.teachers-tutors .final-hours{background:none}.teachers-tutors .final-hours div{padding:4px 13px;border-bottom:1px solid #193044;font-size:9px}.teachers-tutors .final-qr-panel{background:none;margin:8px auto;padding:0}.teachers-tutors .final-qr-panel>img:not(.trainer-qr-avatar){width:125px}.teachers-tutors .final-qr-panel .trainer-qr-avatar{display:none}.teachers-tutors .final-footer{background:#061622;padding:18px;font-size:9px}
+
+html,body{min-height:100%;margin:0;background:#eef1f3}
+.teachers-tutors{--vc-bg:#00101b;--vc-panel:#0a1b2b;--vc-panel-2:#10243a;--vc-text:#f6f7fa;--vc-muted:#ccd0d8;--vc-accent:#c9b873;--vc-line:#182a36;width:min(100%,390px);margin:0 auto;border-radius:0;background:var(--vc-bg);box-shadow:none;color:var(--vc-text);font-family:Inter,Arial,sans-serif}
+.teachers-tutors .final-cover{height:105px;background:linear-gradient(115deg,#071824,#03566a 50%,#00101b);overflow:hidden}
+.teachers-tutors .final-cover>img{opacity:.3;filter:saturate(.65)}
+.teachers-tutors .final-cover-art{opacity:.7;background:radial-gradient(ellipse at 52% 30%,#3b8ba055,transparent 42%),linear-gradient(125deg,transparent 22%,#78a6b41c 23% 24%,transparent 25% 42%,#78a6b41a 43% 44%,transparent 45%)}
+.teachers-tutors .final-identity{display:grid;grid-template-columns:105px minmax(0,1fr);align-content:start;column-gap:15px;min-height:0;padding:0 29px 15px;position:relative}
+.teachers-tutors .final-avatar{grid-column:1;grid-row:1 / span 2;position:relative;inset:auto;width:101px;height:138px;margin:-17px 0 0;border:2px solid #e6dca8;border-radius:11px;box-shadow:none;background:#10243a}
+.teachers-tutors .final-name-block{grid-column:2;grid-row:1;align-self:center;width:auto;margin:0;padding:8px 0 0}
+.teachers-tutors .final-name-block h1{font:500 19px/1.25 Inter,Arial,sans-serif;letter-spacing:.035em;color:var(--vc-accent);text-transform:uppercase}
+.teachers-tutors .final-role,.teachers-tutors .final-qualifications,.teachers-tutors .final-company{margin:3px 0 0;font:500 15px/1.4 Inter,Arial,sans-serif;color:var(--vc-accent)}
+.teachers-tutors .final-company{font-size:14px}
+.teachers-tutors .final-description{grid-column:1/-1;width:auto;margin:11px 0 0;padding:0;color:#f3f3f5;font:400 14px/1.45 Inter,Arial,sans-serif;text-align:left}
+.teachers-tutors .final-socials{grid-column:1/-1;display:flex;justify-content:flex-start;gap:8px;width:auto;margin:14px 0 0;padding:11px 3px;border-block:1px solid #13232c;background:transparent}
+.teachers-tutors .final-socials a{width:34px;height:34px;border:0;border-radius:50%;background:#f5f6f7;color:#071522}
+.teachers-tutors .final-socials svg{width:22px;height:22px;fill:currentColor}
+.teachers-tutors .final-section{display:block;min-width:0;margin:0;padding:13px 19px;border:0;border-top:1px solid #14232c;background:transparent}
+.teachers-tutors .final-section-title{display:flex;justify-content:center;width:100%;gap:0;margin:0 0 13px;padding:0;border:0;border-radius:0;background:none;color:#f7f7fa;font:500 18px/1.3 Inter,Arial,sans-serif;letter-spacing:.07em;text-align:center;text-transform:uppercase;text-shadow:none}
+.teachers-tutors .final-section-title:before{display:none}
+.teachers-tutors .final-section-title:after{display:none}
+.teachers-tutors .trainer-heading-label{min-width:0;padding:0;background:none;text-align:center}
+.teachers-tutors [data-classic-section=contact]{margin:0 19px 2px;padding:13px 12px;border:0;border-radius:14px;background:#122b48}
+.teachers-tutors [data-classic-section=contact] .final-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 3px;padding:0;background:transparent}
+.teachers-tutors [data-classic-section=contact] .final-contact-item{display:flex;align-items:center;min-width:0;min-height:29px;gap:6px;padding:2px;border:0;background:transparent;color:#fff;text-decoration:none}
+.teachers-tutors .final-contact-icon{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:19px}
+.teachers-tutors .final-contact-copy{min-width:0}
+.teachers-tutors .final-contact-copy small{display:none}
+.teachers-tutors .final-contact-copy strong{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px;font-weight:400;line-height:1.3}
+.teachers-tutors .trainer-top{display:block;padding:0 19px}
+.teachers-tutors .trainer-top .final-section{padding:13px 0}
+.teachers-tutors .trainer-top [data-classic-section=our-services] h2{display:flex;justify-content:center;color:#f7f7fa;font-size:18px;font-weight:500}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 2px 10px;border:0;border-radius:12px;background:linear-gradient(125deg,#061722,#0b1d2c 65%,#071725)}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item{min-width:0;padding:8px 1px;background:transparent;border-radius:5px;text-align:center}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-media{display:grid;min-height:37px;background:transparent;color:var(--vc-accent);font-size:18px}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-media img{height:34px;width:34px;object-fit:contain;filter:sepia(.7) saturate(.65)}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-copy{padding:3px 0}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-copy strong{display:block;color:#fff;font-size:11px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+.teachers-tutors .trainer-top [data-classic-section=our-services] .final-item-copy p{display:none}
+.teachers-tutors .final-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teachers-tutors .final-gallery figure{height:114px;min-height:114px;margin:0;overflow:hidden;border:0;border-radius:9px;background:#10243a}
+.teachers-tutors .final-gallery img{width:100%;height:100%;min-height:114px;object-fit:cover}
+.teachers-tutors .trainer-pagination{display:none}
+.teachers-tutors [data-classic-section=products] .final-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow:visible;padding:0}
+.teachers-tutors [data-classic-section=products] .final-item{min-width:0;overflow:hidden;border:0;border-radius:10px;background:#444e59;color:#fff;text-align:left}
+.teachers-tutors [data-classic-section=products] .final-item-media{display:grid;min-height:68px;place-items:center;background:transparent;color:#d5d9de;font-size:17px}
+.teachers-tutors [data-classic-section=products] .final-item-media img{width:100%;height:68px;object-fit:contain;padding:8px;box-sizing:border-box}
+.teachers-tutors [data-classic-section=products] .final-item-copy{padding:2px 8px 8px}
+.teachers-tutors [data-classic-section=products] .final-item-copy strong{display:block;text-align:center;font-size:12px;font-weight:400}
+.teachers-tutors [data-classic-section=products] .final-item-copy p{margin:4px 0 0;color:#fff;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.teachers-tutors [data-classic-section=products] .final-item-copy p:after{content:""}
+.teachers-tutors [data-classic-section=products] .final-item:nth-child(1) .final-item-copy p:after{content:"45$"}
+.teachers-tutors [data-classic-section=products] .final-item:nth-child(2) .final-item-copy p:after{content:"50$"}
+.teachers-tutors [data-classic-section=products] .final-item:nth-child(3) .final-item-copy p:after{content:"25$"}
+.teachers-tutors [data-classic-section=products] .final-item:nth-child(4) .final-item-copy p:after{content:"10$"}
+.teachers-tutors [data-classic-section=products] .final-item:nth-child(1) .final-item-copy p:after,.teachers-tutors [data-classic-section=products] .final-item:nth-child(2) .final-item-copy p:after,.teachers-tutors [data-classic-section=products] .final-item:nth-child(3) .final-item-copy p:after,.teachers-tutors [data-classic-section=products] .final-item:nth-child(4) .final-item-copy p:after{display:block;margin:5px -8px -8px;padding:3px 0;border-radius:20px;background:#34404a;color:#fff;font-size:11px;text-align:center}
+.teachers-tutors .final-testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.teachers-tutors .final-quote{display:flex;flex-direction:column;align-items:center;min-width:0;margin:0;padding:8px 2px;background:transparent;text-align:center}
+.teachers-tutors .final-quote:before{display:none}
+.teachers-tutors .final-quote p{order:2;margin:8px 0 0;color:#fff;font-size:12px;line-height:1.35}
+.teachers-tutors .final-quote footer{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;color:#fff;font-size:10px;font-weight:400}
+.teachers-tutors .final-quote footer img{width:69px;height:69px;margin:0 0 4px;border:1px solid #fff;border-radius:50%;object-fit:cover}
+.teachers-tutors .final-quote footer span{display:none}
+.teachers-tutors .final-hours{overflow:visible;border:0;border-radius:0;background:transparent}
+.teachers-tutors .final-hours div{display:flex;justify-content:space-between;gap:10px;padding:6px 15px;border-bottom:1px solid #152630;color:#c9ccd2;font-size:11px}
+.teachers-tutors .final-hours strong{font-weight:400}
+.teachers-tutors .final-hours span{color:#c9ccd2;text-align:right}
+.teachers-tutors .final-hours .is-closed span{color:#bfc2c8}
+.teachers-tutors [data-classic-section=make-an-appointment] .final-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label{display:block;min-width:0}
+.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(select[name=serviceName]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=name]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=email]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=phone]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(select[name=meetingMode]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(textarea){display:none}
+.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=date]),.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=time]){grid-column:1/-1}
+.teachers-tutors [data-classic-section=make-an-appointment] .final-form>label:has(input[name=time]){display:none}
+.teachers-tutors .teachers-time-slots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+.teachers-tutors .teachers-time-slot{min-height:39px;padding:7px 10px;border:1px solid #b7b1a0;border-radius:24px;background:transparent;color:#d9dce1;font:400 10px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.teachers-tutors .teachers-time-slot[aria-pressed=true]{border-color:#d8c67d;background:#17293a;color:#f3df91}
+.teachers-tutors .final-form label>span{display:none}
+.teachers-tutors .final-form input,.teachers-tutors .final-form select,.teachers-tutors .final-form textarea{min-height:43px;padding:10px 13px;border:1px solid #b7b1a0;border-radius:24px;background:transparent;color:#fff;font:400 11px Inter,Arial,sans-serif}
+.teachers-tutors .final-form input::placeholder,.teachers-tutors .final-form textarea::placeholder{color:#d2d3d5}
+.teachers-tutors .final-form input[type=date]{min-height:38px}
+.teachers-tutors .final-form select option{color:#10243a}
+.teachers-tutors .final-form button{grid-column:1/-1;justify-self:center;width:auto;min-width:152px;min-height:39px;padding:7px 18px;border:0;border-radius:24px;background:#f7f7f8;color:#193b62;font-size:13px;font-weight:600}
+.teachers-tutors .final-form-status{grid-column:1/-1;text-align:center}
+.teachers-tutors [data-classic-section=qr-code] .final-qr-panel{display:flex;flex-direction:column;gap:8px;width:auto;margin:0;padding:0;background:transparent}
+.teachers-tutors .final-qr-panel>img:not(.teachers-qr-avatar){width:100px;height:100px;padding:4px;border:0;border-radius:5px;background:#fff}
+.teachers-tutors .teachers-qr-avatar,.teachers-tutors .final-qr-copy,.teachers-tutors .classic-save,.teachers-tutors .classic-save-status{display:none}
+.teachers-tutors .teachers-enquiry-intro{margin:-2px 0 17px;color:#e0e2e7;font-size:14px;line-height:1.5;text-align:center}
+.teachers-tutors [data-classic-section=enquiries] .final-form{grid-template-columns:1fr;gap:15px;padding:0 13px}
+.teachers-tutors [data-classic-section=enquiries] .final-form>input,.teachers-tutors [data-classic-section=enquiries] .final-form>textarea{min-height:44px;padding:10px 12px;border:1px solid #1d3347;border-radius:10px;background:#0a1b2b;color:#fff;font-size:14px}
+.teachers-tutors [data-classic-section=enquiries] .final-form>textarea{min-height:104px;resize:vertical}
+.teachers-tutors [data-classic-section=enquiries] .final-form>.final-submit{width:min(100%,236px);min-height:43px;margin:1px auto 0;border:0;border-radius:28px;background:#f5f4f2;color:#193b62;font-size:17px;font-weight:700}
+.teachers-tutors .vcard-enquiry-status{color:#d3c37f;text-align:center}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:105px;align-items:start;gap:8px;padding:7px;border-radius:14px;background:#071725}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item{position:relative;grid-template-columns:minmax(0,1fr);min-height:105px;padding:7px 22px 7px 7px}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item img{grid-row:1;width:100%;height:54px;border-radius:10px;object-fit:cover}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item p{grid-row:2;margin:0;color:#fff;font-size:8px;line-height:1.35;text-align:center}
+.teachers-tutors .teachers-blog-arrow{position:absolute;top:34px;right:1px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#596775;color:#fff;font-size:17px;line-height:1}
+.teachers-tutors .final-footer{padding:17px 18px;background:#00101b;color:#75808a;font-size:9px}
+@media(max-width:360px){.teachers-tutors .final-identity{grid-template-columns:88px minmax(0,1fr);column-gap:11px;padding-inline:20px}.teachers-tutors .final-avatar{width:86px;height:120px}.teachers-tutors .final-name-block h1{font-size:16px}.teachers-tutors .final-gallery figure,.teachers-tutors .final-gallery img{height:96px;min-height:96px}.teachers-tutors [data-classic-section=products] .final-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teachers-tutors .final-section{padding-inline:16px}}
