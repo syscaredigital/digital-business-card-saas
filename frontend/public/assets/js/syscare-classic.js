@@ -93,14 +93,19 @@
       Array.from(blog.querySelectorAll('.final-extra-item')).forEach(function (item) { track.appendChild(item); });
       blog.appendChild(track);
     }
+    // The base VCard renderer outputs Services and Products as the first
+    // two .final-card-grid elements; it does not add data-classic-section
+    // attributes to those sections.
+    var cardGrids = root.querySelectorAll('.final-card-grid');
     var collections = [
-      ['[data-classic-section="our-services"] .final-card-grid', 'Services'],
-      ['[data-classic-section="products"] .final-card-grid', 'Products'],
-      ['.final-gallery', 'Gallery'], ['.final-testimonials', 'Testimonials'],
-      ['.syscare-blog-track', 'Blogs']
+      [cardGrids[0] || null, 'Services'],
+      [cardGrids[1] || null, 'Products'],
+      [root.querySelector('.final-gallery'), 'Gallery'],
+      [root.querySelector('.final-testimonials'), 'Testimonials'],
+      [root.querySelector('.syscare-blog-track'), 'Blogs']
     ];
     collections.forEach(function (collection, index) {
-      var track = root.querySelector(collection[0]);
+      var track = collection[0];
       if (!track || !track.children.length) return;
       var slides = Array.from(track.children);
       track.classList.add('syscare-carousel');
