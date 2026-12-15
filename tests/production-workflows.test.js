@@ -256,7 +256,7 @@ test('fresh database, registration, role isolation, VCards and expiry', async t 
       const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
       try {
         const templates = (await db.query('SELECT id,preview_url FROM vcard_templates WHERE is_public=TRUE ORDER BY id')).rows;
-        assert.equal(templates.length, 11);
+        assert.equal(templates.length, 12);
         const problems = [];
         const context = await browser.newContext();
         await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
