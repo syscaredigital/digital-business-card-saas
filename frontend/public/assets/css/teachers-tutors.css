@@ -97,3 +97,15 @@ html,body{min-height:100%;margin:0;background:#eef1f3}
 .teachers-tutors .teachers-blog-arrow{position:absolute;top:34px;right:1px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#596775;color:#fff;font-size:17px;line-height:1}
 .teachers-tutors .final-footer{padding:17px 18px;background:#00101b;color:#75808a;font-size:9px}
 @media(max-width:360px){.teachers-tutors .final-identity{grid-template-columns:88px minmax(0,1fr);column-gap:11px;padding-inline:20px}.teachers-tutors .final-avatar{width:86px;height:120px}.teachers-tutors .final-name-block h1{font-size:16px}.teachers-tutors .final-gallery figure,.teachers-tutors .final-gallery img{height:96px;min-height:96px}.teachers-tutors [data-classic-section=products] .final-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teachers-tutors .final-section{padding-inline:16px}}
+
+/* Keep the preview proportioned like the supplied 390px mobile reference. */
+.teachers-tutors .final-cover{height:124px}
+.teachers-tutors .final-cover>img{object-position:center 43%}
+.teachers-tutors .final-identity{grid-template-columns:105px minmax(0,1fr);padding:0 29px 15px}
+.teachers-tutors .final-avatar{width:101px;height:138px}
+.teachers-tutors .final-description{margin-top:11px}
+.teachers-tutors .final-socials{width:183px;margin:14px 0 0;padding:11px 3px}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item{grid-template-columns:minmax(0,1fr);min-height:0;padding:7px 22px 7px 7px}
+.teachers-tutors [data-classic-section=blogs] .final-extra-item img{height:84px}
+.teachers-tutors .teachers-blog-arrow{top:calc(42px - 9px)}
+@media(max-width:360px){.teachers-tutors .final-identity{grid-template-columns:88px minmax(0,1fr);padding-inline:20px}.teachers-tutors .final-avatar{width:86px;height:120px}.teachers-tutors [data-classic-section=blogs] .final-extra-item img{height:62px}}

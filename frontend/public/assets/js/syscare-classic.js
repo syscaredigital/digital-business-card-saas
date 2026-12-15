@@ -1,6 +1,26 @@
 (function () {
   'use strict';
-  var config = window.SyncVCardTemplateConfig;
+  var config = window.SyncVCardTemplateConfig = {
+    theme: 'syscare-classic',
+    demo: {
+      title: 'Alex Morgan', companyName: 'SysCare',
+      description: 'Reliable technology support that keeps your business moving.',
+      email: 'hello@syscare.lk', phone: '+94 77 645 6888',
+      websiteUrl: 'https://example.com', address: 'Colombo, Sri Lanka',
+      avatarUrl: '../../public/assets/images/corporate-classic/photo-1560250097-0b93528c311a.jpg',
+      coverImageUrl: '../../public/assets/images/technology-classic/photo-1552664730-d307ca884978.jpg',
+      socialLinks: [{label:'LinkedIn',url:'https://linkedin.com'},{label:'Facebook',url:'https://facebook.com'}],
+      sections: {
+        'basic-details': 'IT Services & Support',
+        services: 'Managed IT Support | Proactive help for your business systems.\nCloud Solutions | Secure access to your work from anywhere.\nCybersecurity | Practical protection for your people and data.',
+        appointments: 'IT Consultation | 30\nSupport Planning | 45',
+        galleries: 'Service desk | ../../public/assets/images/technology-classic/photo-1522071820081-009f0129c71c.jpg\nSecure systems | ../../public/assets/images/technology-classic/photo-1516321318423-f06f85e504b3.jpg',
+        products: 'Managed Support | Responsive technical assistance\nCloud Setup | Secure cloud migration and setup',
+        testimonials: 'Fast, clear and dependable support. | Happy Client | Customer',
+        'business-hours': 'Monday | 09:00 AM - 05:00 PM\nTuesday | 09:00 AM - 05:00 PM\nWednesday | 09:00 AM - 05:00 PM\nThursday | 09:00 AM - 05:00 PM\nFriday | 09:00 AM - 05:00 PM\nSaturday | Closed\nSunday | Closed'
+      }
+    }
+  };
   config.theme = 'syscare-classic';
   config.demo.title = 'Alex Morgan';
   config.demo.companyName = 'SysCare';

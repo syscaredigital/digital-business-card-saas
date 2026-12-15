@@ -14,14 +14,14 @@
     var folder = trainerPhotos[id] ? 'trainer-classic' : 'creative-classic';
     return '../../public/assets/images/' + folder + '/' + id + '.jpg';
   }
-  var c = window.SyncVCardTemplateConfig;
-  if (!c) return;
-  c.theme = 'teachers-tutors';
-  c.demo = Object.assign({}, c.demo, {
+  // This template owns its demo data; it must not inherit trainer-classic.
+  var c = window.SyncVCardTemplateConfig = {
+    theme: 'teachers-tutors',
+    demo: {
     title: 'Chathuranga Perera', companyName: 'Nexora Education', description: 'Passionate tutor helping you learn, grow and achieve your goals with practical knowledge.', email: 'abc@email.com', phone: '077 123 4567', websiteUrl: 'https://mywebsite.com', address: '123, a road, city',
     avatarUrl: photo('photo-1500648767791-00dcc994a43e'), coverImageUrl: photo('photo-1556761175-b413da4baf72'),
     socialLinks: [{label:'Facebook',url:'https://facebook.com'},{label:'X',url:'https://x.com'},{label:'Instagram',url:'https://instagram.com'},{label:'YouTube',url:'https://youtube.com'}],
-    sections: Object.assign({}, c.demo.sections, {
+    sections: {
       'basic-details':'B.Sc. (Hons)\nTutor',
       services:'Study Materials | '+photo('photo-1544716278-ca5e3f4abd8c')+'\nVideo Courses | '+photo('photo-1524178232363-1fb2b075b655')+'\nE-Books Library | '+photo('photo-1456324504439-367cee3b3c32')+'\nPractise & Tests | '+photo('photo-1567427017947-545c5f8d16ad'),
       products:'Tab | 45$ | '+photo('photo-1561154464-82e9adf32764')+'\nModem | 50$ | '+photo('photo-1550745165-9bc0b252726f')+'\nHeadset | 25$ | '+photo('photo-1574717024653-61fd2cf4d44d')+'\nPointer | 10$ | '+photo('photo-1611162617474-5b21e879e113'),
@@ -30,8 +30,8 @@
       testimonials:'Excellent | Sample Student | Student | '+photo('photo-1507003211169-0a1dd7228f2d')+'\nInformative | Sample Parent | Parent | '+photo('photo-1494790108377-be9c29b29330')+'\nSkillful | Sample Learner | Student | '+photo('photo-1500640767791-00dcc994a43e'),
       'business-hours':'Monday | 10:30 AM - 07:00 PM\nTuesday | 10:30 AM - 07:00 PM\nWednesday | 10:30 AM - 02:30 PM\nThursday | 10:30 AM - 07:00 PM\nFriday | 10:30 AM - 02:30 PM\nSaturday | Closed\nSunday | Closed',
       blogs:'Core Banking System Upgrade | '+photo('photo-1544716278-ca5e3f4abd8c')+'\nMonthly Board Meeting | '+photo('photo-1524178232363-1fb2b075b655')+'\nInsurance Solutions Presentation | '+photo('photo-1567427017947-545c5f8d16ad')
-    })
-  });
+    }
+  };
   c.decorate = function (root, card, isDemo) {
     // Normalize any legacy/demo avatar URLs supplied by cached or saved VCard data.
     root.querySelectorAll('img[src*="photo-1500648767791-00dcc994a43e.jpg"]').forEach(function (image) {
