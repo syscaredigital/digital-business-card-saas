@@ -16,7 +16,7 @@
         appointments: 'IT Consultation | 30\nSupport Planning | 45',
         galleries: 'Service desk | ../../public/assets/images/technology-classic/photo-1522071820081-009f0129c71c.jpg\nSecure systems | ../../public/assets/images/technology-classic/photo-1516321318423-f06f85e504b3.jpg',
         products: 'Managed Support | Responsive technical assistance\nCloud Setup | Secure cloud migration and setup',
-        testimonials: 'Fast, clear and dependable support. | Happy Client | Customer\\nProfessional advice and reliable ongoing support. | Business Owner | Customer',
+        testimonials: 'Fast, clear and dependable support. | Happy Client | Customer\nProfessional advice and reliable ongoing support. | Business Owner | Customer',
         'business-hours': 'Monday | 09:00 AM - 05:00 PM\nTuesday | 09:00 AM - 05:00 PM\nWednesday | 09:00 AM - 05:00 PM\nThursday | 09:00 AM - 05:00 PM\nFriday | 09:00 AM - 05:00 PM\nSaturday | Closed\nSunday | Closed'
       }
     }
