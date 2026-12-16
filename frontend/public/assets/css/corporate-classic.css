@@ -40,3 +40,9 @@ body{background:#071f26}
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-socials a{width:44px;height:44px;min-width:44px;min-height:44px}
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-form input,
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-form select{min-height:44px}
+
+
+/* Corporate Classic: maintain readable content text at narrow mobile widths. */
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-contact-copy strong,
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-description,
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-item-copy strong{font-size:14px}
