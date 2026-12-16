@@ -28,3 +28,15 @@ body{background:#16001d}
 .final-vcard.classic-layout[data-theme="events-classic"] .events-pagination button{
   width:44px;height:44px;min-width:44px;min-height:44px;
 }
+
+
+/* The Events stylesheet loads after shared classic defaults, so explicitly
+   preserve the shared 44px target for its social links and form controls. */
+.final-vcard.classic-layout[data-theme="events-classic"] .final-socials a{
+  box-sizing:border-box;width:44px !important;height:44px !important;
+  min-width:44px !important;min-height:44px !important;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.final-vcard.classic-layout[data-theme="events-classic"] .final-form :is(input,select){
+  min-height:44px !important;
+}
