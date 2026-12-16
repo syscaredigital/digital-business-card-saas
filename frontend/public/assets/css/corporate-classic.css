@@ -46,3 +46,12 @@ body{background:#071f26}
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-contact-copy strong,
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-description,
 .final-vcard.classic-layout[data-theme="corporate-classic"] .final-item-copy strong{font-size:14px}
+
+
+/* Corporate Classic mobile content type scale. Use !important to beat legacy
+   template declarations and narrow-screen overrides. */
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-contact-copy strong,
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-description,
+.final-vcard.classic-layout[data-theme="corporate-classic"] .final-item-copy strong{
+  font-size:14px !important;
+}
