@@ -22,3 +22,9 @@ body{background:#16001d}
 :is(a,button,input,select,textarea):focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:360px){.final-identity{padding-left:146px;padding-right:18px}.final-avatar{width:110px;height:110px;left:20px;top:-28px}.final-name-block h1{font-size:32px}.final-section{padding-inline:20px}.final-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.final-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.final-form{grid-template-columns:1fr}.events-hours-panel{grid-template-columns:1fr}.events-clock{margin:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Events Classic pagination controls retain accessible touch dimensions. */
+.final-vcard.classic-layout[data-theme="events-classic"] .events-pagination button{
+  width:44px;height:44px;min-width:44px;min-height:44px;
+}
