@@ -77,3 +77,14 @@
 :where(.final-vcard.classic-layout[data-theme]) :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--vc-accent);outline-offset:3px}
 @media(max-width:560px){:where(.final-vcard.classic-layout[data-theme]){width:100%;margin:0;border-radius:0;box-shadow:none}}
 @media(max-width:380px){:where(.final-vcard.classic-layout[data-theme]) .final-section{padding:24px 20px}:where(.final-vcard.classic-layout[data-theme]) .final-identity{padding-inline:20px}:where(.final-vcard.classic-layout[data-theme]) .final-card-grid{grid-template-columns:1fr}:where(.final-vcard.classic-layout[data-theme]) .final-name-block h1{font-size:27px}}
+
+
+/* Shared classic-template accessibility baseline: controls must be easy to tap. */
+:where(.final-vcard.classic-layout[data-theme]) .final-socials a,
+:where(.final-vcard.classic-layout[data-theme]) .final-form :is(input,select),
+:where(.final-vcard.classic-layout[data-theme]) [class$="pagination"] button{
+  box-sizing:border-box;min-width:44px;min-height:44px;
+}
+:where(.final-vcard.classic-layout[data-theme]) .final-socials a{
+  display:inline-flex;align-items:center;justify-content:center;
+}
