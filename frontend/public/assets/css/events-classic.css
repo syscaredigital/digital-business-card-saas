@@ -40,3 +40,13 @@ body{background:#16001d}
 .final-vcard.classic-layout[data-theme="events-classic"] .final-form :is(input,select){
   min-height:44px !important;
 }
+
+
+/* Events Classic must retain readable text at narrow 320px screens.
+   This file loads after classic-layout.css, so explicitly override its
+   smaller legacy type sizes for the content checked by the browser suite. */
+.final-vcard.classic-layout[data-theme="events-classic"] .final-contact-copy strong,
+.final-vcard.classic-layout[data-theme="events-classic"] .final-description,
+.final-vcard.classic-layout[data-theme="events-classic"] .final-item-copy strong{
+  font-size:14px !important;
+}
